@@ -1,4 +1,34 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QTSH 2 — Truyền nhiệt</title><style>:root {
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QTSH 2 — Truyền nhiệt</title>
+<style>
+@media screen {
+  .skip-link {
+    position: fixed;
+    top: .5rem;
+    left: .5rem;
+    z-index: 10000;
+    transform: translateY(calc(-100% - 1rem));
+    padding: .45rem .8rem;
+    color: #332a25;
+    background: #fff3e8;
+    border: 2px solid currentColor;
+  }
+  .skip-link:focus { transform: none; }
+}
+@media print { .skip-link { display: none; } }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.querySelector("main");
+  main.id = "noi-dung";
+  main.tabIndex = -1;
+  const link = document.createElement("a");
+  link.className = "skip-link";
+  link.href = "#noi-dung";
+  link.textContent = "Đến nội dung";
+  document.body.prepend(link);
+}, { once: true });
+</script>
+<style>:root {
     color-scheme: light;
     font: 17px/1.58 Arial, "Segoe UI", sans-serif;
     --background: #fff3e8;
