@@ -1,0 +1,41 @@
+@media screen {
+  :root[data-ui-mode="dark"] { color-scheme: dark; }
+  :root[data-ui-mode="light"] { color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-ui-mode]) { color-scheme: dark; } }
+  .theme-choice { display: inline-flex; flex-wrap: wrap; gap: .15rem; padding: .16rem; margin: 0; border: 1px solid var(--line); border-radius: .42rem; font: 500 .85rem/1.35 "Segoe UI",Arial,sans-serif; color:var(--ink); }
+  .theme-choice legend { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .theme-choice label { display:inline-flex; position:relative; cursor:pointer; margin:0; }
+  .theme-choice input { position:absolute; width:1px; height:1px; opacity:0; }
+  .theme-choice span { display:block; padding:.35rem .55rem; border-radius:.27rem; }
+  .theme-choice input:checked + span { background:var(--accent); color:var(--background,var(--paper)); }
+  .theme-choice input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }
+  .site-nav { align-items:center; }
+  .intro.desk-cover h1,.top h1,.chapter h2 { font-family:Cambria,Georgia,"Times New Roman",serif; line-height:1.32; letter-spacing:normal; padding-block:.08em; overflow:visible; }
+  :is(.oral-review,.reader,.sidenav,.site-nav) { font-family:"Segoe UI",system-ui,Arial,"Cambria Math",sans-serif; }
+  .oral-review { border-block:1px solid var(--line); margin:1.4rem 0 2rem; padding:1.1rem 0; scroll-margin:1rem; }
+  .oral-review h2 { margin-bottom:.35em; }
+  .oral-review p { max-width:68ch; }
+  .oral-review .oral-links { font-weight:600; margin:.7em 0; }
+  .oral-review table { width:100%; border-collapse:collapse; margin-top:.65em; font-size:.92em; }
+  .oral-review th,.oral-review td { text-align:left; vertical-align:top; border-bottom:1px solid var(--line); padding:.42em .58em; }
+  .oral-review thead { background:var(--paper); }
+  .oral-review tbody th { min-width:9em; }
+  .oral-review td:last-child { width:25%; }
+  @media (max-width:620px) {
+    .oral-review table,.oral-review tbody,.oral-review tr,.oral-review td,.oral-review tbody th { display:block; width:auto; }
+    .oral-review thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .oral-review tbody tr { padding:.6em 0; border-bottom:1px solid var(--line); }
+    .oral-review tbody td,.oral-review tbody th { border:0; min-width:0; padding:.15em 0; }
+  }
+  .top-in { flex-wrap:wrap; }
+  .oral-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1.15rem; }
+  .oral-tools a { font:600 .90rem/1.5 "Segoe UI",Arial,sans-serif; }
+  .desk-cover-diagram svg,.motion-map,.process-lab svg,.basis-figure svg,.illustrated-lesson svg,.zoom-image img,.source-figure img {
+    color-scheme:light; color:#332a25; background:#fff8ef; border-radius:.3rem;
+  }
+  :root[data-ui-mode="dark"] { --qtsh-grain-opacity:.16; }
+  @media (prefers-color-scheme:dark) { :root:not([data-ui-mode]) { --qtsh-grain-opacity:.16; } }
+  .desk-cover [data-qtsh-edition] { color:var(--muted)!important; }
+}
+@media print { :root { color-scheme:light!important; } .theme-choice,.oral-tools {display:none!important;} }
+

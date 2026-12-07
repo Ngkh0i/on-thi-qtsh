@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="vi" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QTSH 2 · Luyện vấn đáp BTL</title><meta name="theme-color" content="#344f58"><style>
+:root{color-scheme:light;--ink:light-dark(#332a25,#f3e7db);--muted:light-dark(#695549,#d9c9bc);--paper:light-dark(#fffbf6,#201c19);--outer:light-dark(#fff3e8,#2c241f);--line:light-dark(#ddc7b7,#655245);--accent:light-dark(#86401f,#efb38a);--pale:light-dark(#f9e5d3,#2c241f);--serif:Cambria,'Times New Roman',serif;--sans:Inter,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--outer);color:var(--ink);font:1rem/1.55 var(--sans)}
+h1,h2,h3,p{margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.21em}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid light-dark(#688792,#ac9381);outline-offset:3px}
+.top{border-top:5px solid var(--accent);border-bottom:1px solid var(--line);background:var(--paper)}
+.top-in,.layout{max-width:1180px;margin:auto}
+.top-in{padding:21px clamp(18px,4.5vw,56px) 22px;display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.top h1{font:700 clamp(1.45rem,2.8vw,2.05rem)/1.15 var(--serif);letter-spacing:-.02em}
+.name{font-size:.90rem;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(179px,239px) minmax(0,1fr);gap:40px;align-items:start;padding:32px clamp(18px,4.5vw,56px) 56px}
+.sidenav{position:sticky;top:20px}
+.sidenav h2,.sources h3{font:700 .92rem/1.4 var(--sans)}
+.sidenav ul,.sources ul{list-style:none;padding:0;margin:10px 0 0}
+.sidenav li+li{margin-top:2px}
+.sidenav a{display:block;padding:7px 10px;color:var(--muted);font-size:.91rem;line-height:1.35;text-decoration:none;border-left:2px solid transparent}
+.sidenav a[aria-current=true]{font-weight:650;background:var(--pale);color:var(--ink);border-color:var(--accent)}
+.sidenav a:hover,.pager a:hover{background:light-dark(#e9ebea,#2c241f)}
+.progress{margin-top:19px;border-top:1px solid var(--line);padding:14px 0 0;color:var(--muted);font-size:.84rem}
+.progress progress{display:block;width:min(100%,190px);height:6px;accent-color:var(--accent);margin:7px 0 0}
+.mobile-nav{display:none}
+.reader{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3.5vw,43px) clamp(18px,4vw,46px);min-width:0}
+.instruction{font-size:.9rem;line-height:1.46;color:var(--muted);padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.locator{font-size:.81rem;font-weight:650;color:var(--accent);margin-bottom:6px}
+.chapter h2{font:700 clamp(1.52rem,3.2vw,2.05rem)/1.18 var(--serif);letter-spacing:-.015em;scroll-margin-block:15px}
+.intro{font:1.08rem/1.5 var(--serif);margin:13px 0 18px;color:light-dark(#343d40,#f3e7db)}
+.origin{margin:10px 0 20px;border-left:2px solid light-dark(#7b8b8f,#ac9381);padding:0 0 0 13px}
+.origin h3{font:700 .98rem/1.4 var(--sans);margin-bottom:4px}
+.origin p{font-size:.94rem}
+.origin .where{font-size:.85rem;color:var(--muted);margin-top:4px}
+sub{font-size:.76em;line-height:0}
+.question{padding:16px 0 15px;border-top:1px solid var(--line)}
+.question h3{font:650 1.01rem/1.47 var(--sans)}
+.qnum{color:var(--accent)}
+details{margin-top:8px}
+summary{width:fit-content;cursor:pointer;color:var(--accent);font-size:.9rem;font-weight:620;line-height:1.45;padding:4px 1px}
+summary:hover{text-decoration:underline;text-underline-offset:3px}
+.answer,.follow{font-size:.96rem;line-height:1.58}
+.answer{margin-top:7px}
+.answer p+p{margin-top:6px}
+.challenge{border-left:2px solid light-dark(#a8b5b7,#655245);margin:10px 0 0 1px;padding:1px 0 2px 14px}
+.follow{font-weight:620;margin:6px 0 0}
+.grade{display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--muted);font-size:.82rem;margin-top:11px}
+.grade input{accent-color:var(--accent);margin:3px 0 0;width:16px;height:16px}
+.recap{border-top:1px solid var(--line);margin-top:6px;padding:16px 0 0}
+.recap h3{font:700 1.12rem/1.4 var(--serif);margin-bottom:4px}
+.recap p,.sources li{font-size:.94rem}
+.sources{margin:17px 0 0}
+.sources ul{margin-top:4px}
+.sources li{margin:3px 0}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:22px;padding-top:15px}
+.pager a{font-size:.91rem;font-weight:650;padding:4px 0}
+[hidden]{display:none!important}
+@media(max-width:770px){.top-in{flex-wrap:wrap;gap:5px 15px;padding-top:14px;padding-bottom:15px}.layout{grid-template-columns:1fr;gap:12px;padding-top:16px}.sidenav{position:static}.mobile-nav{display:block}.sidenav h2{display:none}.sidenav .list{display:none}.sidenav.open .list,.no-js .sidenav .list{display:block;margin-top:9px}.sidenav button{border:1px solid light-dark(#aab5b6,#655245);border-radius:3px;color:var(--accent);background:light-dark(#fff,#201c19);padding:7px 12px;font:600 .92rem var(--sans);cursor:pointer}.progress{margin:7px 0 0;border:0;padding:0;display:flex;gap:8px;align-items:center}.progress progress{display:none}.reader{padding-top:18px}.question{padding:13px 0}}
+@media(max-width:420px){.layout{padding-left:9px;padding-right:9px}.reader{padding-left:14px;padding-right:14px}.top-in{padding-left:15px}.instruction{font-size:.86rem}}
+@media print{.top-in{padding:8pt 0}.layout{display:block;padding:0}.sidenav,.instruction,.pager,.grade,summary{display:none!important}.reader{border:0;padding:0}.chapter[hidden],.chapter{display:block!important;break-before:page}.chapter:first-of-type{break-before:auto}.sources a{color:inherit}.question,.recap{break-inside:avoid}.question{padding:5pt 0}.top{border-top:0}}
+</style><link rel="stylesheet" href="qtsh2-giao-dien.css"><script src="qtsh2-giao-dien.js"></script></head>
+<body><header class="top"><div class="top-in"><h1>QTSH 2 · Luyện vấn đáp</h1><div class="oral-tools"><a href="qtsh2.html">← Sổ tay QTSH2</a><div data-theme-controls></div></div></div></header>
+<div class="layout"><nav class="sidenav" aria-label="Mục lục ôn tập"><h2>Nội dung ôn</h2>
+<button type="button" aria-controls="section-list" aria-expanded="false" class="mobile-nav">Mục lục ôn tập</button>
+<ul id="section-list" class="list"><li><a href="#nen-tang" data-go>Kiến thức nền</a></li><li><a href="#bai-i" data-go>I. Gia nhiệt dòng dịch</a></li><li><a href="#bai-ii" data-go>II. Hai chiều dòng chảy</a></li><li><a href="#bai-iii-ab" data-go>III. Hệ số truyền nhiệt</a></li><li><a href="#bai-iii-c" data-go>III. Lượng hơi ẩm</a></li><li><a href="#bai-iv" data-go>IV. Phương pháp ε–NTU</a></li><li><a href="#bai-v" data-go>V. Cô đặc nước ép</a></li><li><a href="#thi-thu" data-go>Vấn đáp thử</a></li></ul>
+<div class="progress"><span id="count" aria-live="polite">Đã tự trả lời 0 / 24 câu</span>
+<progress value="0" max="24" aria-label="Tiến độ tự đánh giá"></progress></div></nav>
+<main class="reader"><p class="instruction">Trả lời thành tiếng trước khi mở đáp án. Sau đó thử câu hỏi tiếp và đánh dấu những câu mình đã giải thích được.</p>
+      <section class="chapter" id="nen-tang" aria-labelledby="title-nen-tang">
+        <p class="locator">Phần 1 / 8</p>
+        <h2 id="title-nen-tang" tabindex="-1">Từ nguyên lý đến phương trình</h2>
+        <div class="intro"><p>Trước khi bấm máy, hãy chỉ dòng nóng, dòng lạnh, chiều truyền nhiệt và đại lượng cần tìm. Đọc cân bằng năng lượng [1, chương 3–4], nhiệt trở và thiết bị trao đổi nhiệt [2, mục 2.3, 3.2–3.3].</p></div>
+        <aside class="origin" aria-label="Cơ sở và nguồn bài học">
+          <h3>Nhìn vào đại lượng</h3><p>Vẽ biên bao quanh thiết bị. Dòng khối lượng mang năng lượng qua biên dưới dạng enthalpy riêng h (kJ/kg). Tích ṁh có đơn vị kW. Trong một dòng lỏng không đổi pha, gần đúng Δh = cₚΔT.</p>
+          <p class="where">Sổ tay QTSH2 · <a href="qtsh2.html#N1-tra">N1-tra</a>, Bài 1 Nhiệt động lực học, tr. 9–16. Giáo trình [1], chương 3 về năng lượng trong chế biến thực phẩm.</p>
+        </aside>
+        
+        <article class="question" aria-labelledby="q-nen-tang-1">
+          <h3 id="q-nen-tang-1"><span class="qnum">Câu 1.</span> Hai dòng cách nhau bởi thành ống. Vì sao có thể đặt nhiệt dòng này tỏa bằng nhiệt dòng kia nhận?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Em bao cả hai dòng và thành ống trong một thể tích kiểm soát. Ở trạng thái ổn định, năng lượng bên trong không tích lũy. Khi bỏ qua thất thoát nhiệt, công trục và biến đổi động năng, thế năng, phần enthalpy dòng nóng mất mỗi giây bằng phần dòng lạnh nhận.</p><p class="question-link"><a href="qtsh2.html#N1-E13">Xét thêm nhiệt thất thoát qua biên của một thiết bị trộn.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Nếu vỏ thiết bị nóng và tỏa nhiệt ra phòng thì sửa ở đâu?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Theo độ lớn, công suất dòng nóng tỏa bằng công suất dòng lạnh nhận cộng phần thất thoát. Tính từ phía lạnh vẫn cho đúng tải nhiệt hữu ích.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="nen-tang-1"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-nen-tang-2">
+          <h3 id="q-nen-tang-2"><span class="qnum">Câu 2.</span> Nhiệt độ, nhiệt lượng và công suất nhiệt khác nhau thế nào?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Nhiệt độ mô tả trạng thái. Nhiệt lượng là năng lượng truyền do chênh lệch nhiệt độ, đơn vị J. Công suất nhiệt là nhiệt lượng truyền trong một đơn vị thời gian, đơn vị W. Gia nhiệt dòng lỏng dùng lưu lượng khối lượng nhân nhiệt dung riêng và độ tăng nhiệt độ.</p><p class="question-link"><a href="qtsh2.html#N1-T03">Đổi nhiệt lượng của một mẻ thành công suất gia nhiệt.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Tích (kg/s) × [kJ/(kg·K)] × K cho đơn vị gì?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Các đơn vị kg và K triệt tiêu, còn kJ/s, tức kW. Độ chênh 1 °C bằng 1 K.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="nen-tang-2"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-nen-tang-3">
+          <h3 id="q-nen-tang-3"><span class="qnum">Câu 3.</span> Khi nào dùng nhiệt dung riêng, nhiệt ẩn và hệ số U?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Khi một dòng giữ nguyên pha, nhiệt dung riêng liên hệ biến thiên enthalpy với nhiệt độ. Hơi bão hòa ngưng thành lỏng bão hòa ở cùng áp suất giải phóng nhiệt ẩn. U cho biết khả năng truyền nhiệt qua cả hai phía và thành ngăn, trên một diện tích quy ước.</p><p class="question-link"><a href="qtsh2.html#N5-T03">Kiểm tra tải của bình ngưng khi biết diện tích và động lực nhiệt.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Biết tải nhiệt đã đủ để tính diện tích chưa?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Còn cần U và chênh lệch nhiệt độ trung bình thích hợp. Cùng tải nhiệt, động lực nhiệt nhỏ hơn đòi hỏi diện tích lớn hơn.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="nen-tang-3"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <div class="recap"><h3>Chốt lại</h3><p>Tự kiểm tra bằng ba câu: Em cân bằng cho phần nào? Dòng nào đổi nhiệt độ hoặc đổi pha? Đại lượng đang tính có đơn vị gì?</p></div>
+        <aside class="sources" aria-label="Đọc tiếp"><h3>Đọc tiếp</h3><ul><li><a href="qtsh2.html#N1-tra">QTSH2 · Nguồn học về cân bằng nhiệt</a></li><li><a href="qtsh2.html#N1-E11">QTSH2 · Tải nhiệt dòng lỏng</a></li><li><a href="https://books.google.com/books?id=jebJgWHADi4C" target="_blank" rel="noopener noreferrer">[1] Singh &amp; Heldman · Chương 3–4</a></li></ul></aside>
+        <nav class="pager" aria-label="Chuyển phần"><span></span><a href="#bai-i" data-go>Phần tiếp →</a></nav>
+      </section>
+      <section class="chapter" id="bai-i" aria-labelledby="title-bai-i">
+        <p class="locator">Phần 2 / 8</p>
+        <h2 id="title-bai-i" tabindex="-1">Bài I · Gia nhiệt dịch sau nuôi cấy</h2>
+        <div class="intro"><p>Bắt đầu từ dòng dịch để tìm tải nhiệt, từ hơi để tìm mức tiêu hao, rồi từ hai nhiệt độ đầu mút để định diện tích. Đọc phần gia nhiệt và ngưng tụ [1, chương 4], sau đó xem cách lập LMTD [2, mục 3.2].</p></div>
+        <aside class="origin" aria-label="Cơ sở và nguồn bài học">
+          <h3>Từ cân bằng đến diện tích</h3><p>Q̇ = ṁcₚΔT = ṁₛλ. Với hơi ngưng đẳng nhiệt và U gần như không đổi, Q̇ = UAΔT<sub>lm</sub>. Ở đây λ và h<sub>fg</sub> đều biểu thị nhiệt ẩn riêng. Dùng λ = 2 000 kJ/kg do đề cho.</p>
+          <p class="where">Sổ tay QTSH2 · <a href="qtsh2.html#N1-tra">N1-tra</a>, tr. 21–22 về đổi pha. Lienhard [2], mục 3.2 về động lực nhiệt trung bình.</p>
+        </aside>
+        
+        <article class="question" aria-labelledby="q-bai-i-1">
+          <h3 id="q-bai-i-1"><span class="qnum">Câu 1.</span> Thầy đưa cả lưu lượng dịch và nhiệt ẩn của hơi. Em bắt đầu từ đâu?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Dòng dịch có đủ lưu lượng, nhiệt dung riêng và hai nhiệt độ. Em đổi 4 200 kg/h thành 1,1667 kg/s, rồi tính 1,1667 × 4,0 × (80 − 20) = 280 kW. Đây là công suất cần để gia nhiệt dịch.</p><p class="question-link"><a href="qtsh2.html#N1-E11">Tính tải của một dòng dịch khác từ lưu lượng và độ tăng nhiệt.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Em giữ đơn vị kg/h từ đầu có được không?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Được. Kết quả là 1 008 000 kJ/h. Chia cho 3 600 s/h mới thu được 280 kW.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-i-1"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-i-2">
+          <h3 id="q-bai-i-2"><span class="qnum">Câu 2.</span> Hơi vào và nước ngưng ra đều ở 120 °C. Vì sao dòng dịch vẫn nhận nhiệt?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Ở cùng nhiệt độ bão hòa, hơi có enthalpy riêng cao hơn nước lỏng. Mỗi kilôgam hơi ngưng hoàn toàn giải phóng 2 000 kJ theo đề. Để cấp 280 kJ mỗi giây cần 0,140 kg/s, tức 504 kg/h.</p><p class="question-link"><a href="qtsh2.html#N5-E07">Tính phần nhiệt nhận thêm khi nước ngưng tiếp tục hạ nhiệt.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Nếu nước ngưng còn nguội thêm trước khi rời thiết bị?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Khi đó mỗi kilôgam còn nhả thêm nhiệt do nước lỏng hạ nhiệt. Em dùng chênh lệch enthalpy thực từ trạng thái hơi vào tới trạng thái lỏng ra.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-i-2"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-i-3">
+          <h3 id="q-bai-i-3"><span class="qnum">Câu 3.</span> Tại sao diện tích tính theo LMTD, dù đã biết nhiệt độ hơi không đổi?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Dịch nóng dần nên chênh nhiệt cục bộ giảm từ 100 K xuống 40 K. Tích phân truyền nhiệt dọc thiết bị với U coi như không đổi cho LMTD = 65,48 K. Đổi U thành 1,5 kW/(m²·K), ta có A = 280/(1,5 × 65,48) = 2,851 m².</p><p class="question-link"><a href="qtsh2.html#N5-E08">Suy diện tích vùng ngưng từ tải nhiệt và hai nhiệt độ đầu mút.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Nếu lấy trung bình cộng 70 K thì kết quả lệch về phía nào?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Diện tích còn 2,667 m², thấp hơn khoảng 6,5%. Đã đánh giá động lực truyền nhiệt quá cao thì sẽ chọn thiết bị quá nhỏ.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-i-3"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <div class="recap"><h3>Chốt lại</h3><p>Trả lời trong 30 giây bằng ba đại lượng 280 kW, 504 kg/h và 2,851 m². Giải thích mỗi đại lượng bằng một phương trình.</p></div>
+        <aside class="sources" aria-label="Đọc tiếp"><h3>Đọc tiếp</h3><ul><li><a href="qtsh2.html#N1-T10">QTSH2 · Tính hơi đốt cho thiết bị ống chùm</a></li><li><a href="qtsh2.html#N5-tra">QTSH2 · Tài liệu về thiết bị trao đổi nhiệt</a></li><li><a href="https://ahtt.mit.edu/table-of-contents/" target="_blank" rel="noopener noreferrer">[2] Lienhard · Mục lục giáo trình</a></li></ul></aside>
+        <nav class="pager" aria-label="Chuyển phần"><a href="#nen-tang" data-go>← Phần trước</a><a href="#bai-ii" data-go>Phần tiếp →</a></nav>
+      </section>
+      <section class="chapter" id="bai-ii" aria-labelledby="title-bai-ii">
+        <p class="locator">Phần 3 / 8</p>
+        <h2 id="title-bai-ii" tabindex="-1">Bài II · Cùng tải nhiệt, hai cách bố trí dòng</h2>
+        <div class="intro"><p>Lấy chiều dòng thực phẩm làm mốc, từ 20 °C ở cửa vào đến 60 °C ở cửa ra. Nếu hai dòng xuôi chiều, nước ở hai đầu tương ứng là 90 và 70,86 °C. Nếu ngược chiều, thứ tự là 70,86 và 90 °C. Đọc thiết bị ống lồng ống [1, chương 4] và cách lấy trung bình chênh nhiệt [2, mục 3.2].</p></div>
+        <aside class="origin" aria-label="Cơ sở và nguồn bài học">
+          <h3>Nguồn của chữ logarit</h3><p>Trên một đoạn diện tích nhỏ, dQ̇ = UΔT dA. Mỗi dòng một pha có độ biến thiên nhiệt độ tỉ lệ với dQ̇/C. Tích phân d(ΔT)/ΔT sinh ra ln(ΔT₁/ΔT₂), từ đó ΔT<sub>lm</sub> = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂).</p>
+          <p class="where">Sổ tay QTSH2 · <a href="qtsh2.html#N5-tra">N5-tra</a>, phần LMTD, tr. 37–45. Dữ kiện ứng với Singh &amp; Heldman [1], ví dụ 4.18.</p>
+        </aside>
+        
+        <article class="question" aria-labelledby="q-bai-ii-1">
+          <h3 id="q-bai-ii-1"><span class="qnum">Câu 1.</span> Vì sao đổi chiều nước chảy mà nước ra vẫn ở 70,86 °C?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Đề yêu cầu cùng lưu lượng thực phẩm tăng từ 20 lên 60 °C. Trong cả hai thiết kế, thực phẩm phải nhận 0,50 × 4,00 × 40 = 80 kW. Nước tỏa đúng 80 kW nên nhiệt độ giảm 80/(1,00 × 4,18) = 19,14 K, từ 90 xuống 70,86 °C.</p><p class="question-link"><a href="qtsh2.html#N5-E17">So với trường hợp đổi chiều dòng trong thiết bị có sẵn.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Nếu chỉ đảo chiều dòng nước trong chiếc ống có sẵn thì còn giữ được kết luận này không?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Khi chiều dài đã cố định, tải nhiệt và hai nhiệt độ ra có thể thay đổi. Bài II được phép chọn lại chiều dài để thực phẩm vẫn ra ở 60 °C.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-ii-1"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-ii-2">
+          <h3 id="q-bai-ii-2"><span class="qnum">Câu 2.</span> Đứng tại cửa thực phẩm vào, em sẽ gặp dòng nước ở nhiệt độ nào?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Ngược chiều thì gặp nước ra ở 70,86 °C, chênh 50,86 K. Ở đầu kia, nước vào 90 °C gặp thực phẩm ra 60 °C, chênh 30 K. Xuôi chiều cho hai độ chênh 70 K và 10,86 K. Mỗi phép trừ phải dùng nhiệt độ của hai dòng tại cùng đầu ống.</p><p class="question-link"><a href="qtsh2.html#N5-E01">Thử ghép lại nhiệt độ nóng và lạnh ở cùng một đầu ống.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Hai giá trị LMTD có hợp lý không?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>39,52 K nằm giữa 30 và 50,86 K. Tương tự, 31,74 K nằm giữa 10,86 và 70 K. Chênh lệch nhỏ ở cuối ống xuôi chiều làm giảm động lực truyền nhiệt.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-ii-2"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-ii-3">
+          <h3 id="q-bai-ii-3"><span class="qnum">Câu 3.</span> Biết diện tích rồi, vì sao lại chia cho πD?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Nhiệt đi qua mặt trụ dọc theo ống, có diện tích πDL. Với D = 0,050 m và U cùng cơ sở diện tích, diện tích là A = 80/(2,0 × LMTD). Từ L = A/(πD), chiều dài bằng 6,444 m khi ngược chiều và 8,023 m khi xuôi chiều.</p><p class="question-link"><a href="qtsh2.html#N5-E21">Đổi diện tích thành chiều dài khi hệ số U quy về mặt ngoài.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Diện tích πD²/4 dùng ở bước nào?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Đó là tiết diện dòng chảy. Nếu biết lưu lượng thể tích, chia cho tiết diện sẽ được vận tốc trung bình trong ống.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-ii-3"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <div class="recap"><h3>Chốt lại</h3><p>Vẽ lại bốn nhiệt độ đầu mút theo chiều dòng thực phẩm rồi chỉ cặp nào được trừ với nhau. Bài IV sẽ dùng chiều dài đã biết để tìm ngược hai nhiệt độ ra.</p></div>
+        <aside class="sources" aria-label="Đọc tiếp"><h3>Đọc tiếp</h3><ul><li><a href="qtsh2.html#N5-E01">QTSH2 · Ghép hai đầu ống</a></li><li><a href="qtsh2.html#N5-E17">QTSH2 · Đổi cách bố trí dòng</a></li></ul></aside>
+        <nav class="pager" aria-label="Chuyển phần"><a href="#bai-i" data-go>← Phần trước</a><a href="#bai-iii-ab" data-go>Phần tiếp →</a></nav>
+      </section>
+      <section class="chapter" id="bai-iii-ab" aria-labelledby="title-bai-iii-ab">
+        <p class="locator">Phần 4 / 8</p>
+        <h2 id="title-bai-iii-ab" tabindex="-1">Bài III · Nhiệt đi qua thành ống như thế nào?</h2>
+        <div class="intro"><p>Vẽ bốn điểm theo đường truyền nhiệt từ hơi ngưng qua mặt ngoài ống, đến mặt trong ống rồi vào dòng thực phẩm. Giả sử nhiệt trở màng ngưng và thành thép rất nhỏ. Hãy chỉ khoảng nào có độ giảm nhiệt độ lớn nhất. Ôn nhiệt trở thành trụ và LMTD [2, mục 2.3 và 3.2].</p></div>
+        <aside class="origin" aria-label="Cơ sở và nguồn bài học">
+          <h3>Từ định luật đến mạch nhiệt</h3><p>Quy luật Newton cho đối lưu: Q̇ = hAΔT. Định luật Fourier cho dẫn nhiệt qua vách trụ cho R₂ = ln(rₒ/rᵢ)/(2πkL). Tổng ba nhiệt trở nối tiếp bằng 1/(UᵢAᵢ). Sang QTSH3, mô hình hai màng cũng cộng trở sau khi quy động lực về cùng một pha.</p>
+          <p class="where">Sổ tay QTSH2 · <a href="qtsh2.html#N3-tra">N3-tra</a>, tr. 24–26 và <a href="qtsh2.html#N4-tra">N4-tra</a>, tr. 28–32. Singh &amp; Heldman [1], ví dụ 4.19 (a, b). Lienhard [2], mục 2.3–2.4.</p>
+        </aside>
+        
+        <article class="question" aria-labelledby="q-bai-iii-ab-1">
+          <h3 id="q-bai-iii-ab-1"><span class="qnum">Câu 1.</span> Vì sao có thể bắt đầu từ phía thực phẩm khi chưa biết lưu lượng hơi?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Mỗi kilôgam thực phẩm nhận 3,90 × (80 − 40) = 156 kJ. Với 0,50 kg/s, tải nhiệt là 78,0 kW. Ở trạng thái ổn định, bỏ qua tổn thất, hơi phải cấp đúng công suất này.</p><p class="question-link"><a href="qtsh2.html#N1-E21">Dùng tải nhiệt bên nước để tìm lượng hơi phải cấp.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Hơi ở khoảng 110 °C mà vẫn liên tục tỏa nhiệt được sao?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Được. Ở áp suất gần như không đổi, hơi bão hòa nhả nhiệt ẩn khi ngưng tụ. Tỷ phần hơi giảm trong khi nhiệt độ hai pha gần như giữ nguyên.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-iii-ab-1"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-iii-ab-2">
+          <h3 id="q-bai-iii-ab-2"><span class="qnum">Câu 2.</span> Hai chênh lệch 70 K và 30 K nằm ở đâu trên thiết bị?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Chênh lệch nhiệt độ giảm từ 110 − 40 = 70 K tại cửa thực phẩm vào xuống 110 − 80 = 30 K tại cửa ra. LMTD bằng 40/ln(70/30) = 47,21 K. Với mặt trong π × 0,050 × 5 = 0,7854 m², Uᵢ ≈ 2 104 W/(m²·K).</p><p class="question-link"><a href="qtsh2.html#N5-E08">Kiểm tra lại mối liên hệ giữa tải, diện tích và hệ số truyền nhiệt.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Vì sao đường kính 5 cm được phép dùng ở đây?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Đề cho đường kính trong, phù hợp với diện tích quy chiếu của Uᵢ. Đổi sang mặt ngoài thì tích UA giữ nguyên.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-iii-ab-2"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-iii-ab-3">
+          <h3 id="q-bai-iii-ab-3"><span class="qnum">Câu 3.</span> Nhiệt gặp ba nhiệt trở nào trên đường từ hơi ngưng đến thực phẩm?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>R₁ = 1/(hₒAₒ) biểu diễn truyền nhiệt phía hơi đến mặt ngoài ống. R₂ = ln(rₒ/rᵢ)/(2πkL) biểu diễn dẫn nhiệt qua thép. R₃ = 1/(hᵢAᵢ) biểu diễn đối lưu từ mặt trong đến thực phẩm. Chúng nối tiếp nên cùng công suất nhiệt đi xuyên qua mỗi lớp của đoạn ống đang xét.</p><p class="question-link"><a href="qtsh2.html#N3-E04">Tìm hệ số đối lưu còn thiếu khi biết tổng nhiệt trở.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Vì sao có thể ước tính hᵢ từ Uᵢ?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Theo giả thiết, hₒ rất lớn và nhiệt trở thành ống rất nhỏ. Tổng trở gần bằng R₃ nên 1/(UᵢAᵢ) ≈ 1/(hᵢAᵢ). Phần lớn độ giảm nhiệt độ nằm phía thực phẩm.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-iii-ab-3"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <div class="recap"><h3>Chốt lại</h3><p>Tự kiểm bằng đơn vị. Tổng trở của cả ống bằng 47,21/78 000 ≈ 6,05 × 10⁻⁴ K/W. Nghịch đảo của h có đơn vị m²·K/W.</p></div>
+        <aside class="sources" aria-label="Đọc tiếp"><h3>Đọc tiếp</h3><ul><li><a href="qtsh2.html#N3-tra">QTSH2 · Điện trở của vách trụ</a></li><li><a href="qtsh2.html#N4-tra">QTSH2 · Ngưng tụ và đối lưu</a></li><li><a href="qtsh3.html#K2-tra">QTSH3 · Đối chiếu với mô hình hai màng</a></li></ul></aside>
+        <nav class="pager" aria-label="Chuyển phần"><a href="#bai-ii" data-go>← Phần trước</a><a href="#bai-iii-c" data-go>Phần tiếp →</a></nav>
+      </section>
+      <section class="chapter" id="bai-iii-c" aria-labelledby="title-bai-iii-c">
+        <p class="locator">Phần 5 / 8</p>
+        <h2 id="title-bai-iii-c" tabindex="-1">Bài III(c) · Từ tải nhiệt đến lượng hơi cần dùng</h2>
+        <div class="intro"><p>Khi thầy hỏi “bao nhiêu hơi?”, hãy xác định dòng đang cân. Mỗi kilôgam hỗn hợp vào gồm 0,90 kg hơi và 0,10 kg nước lỏng. Tra nhiệt ẩn bão hòa ở [3, Bảng 1].</p></div>
+        <aside class="origin" aria-label="Cơ sở và nguồn bài học">
+          <h3>Từ một kilôgam hơi ẩm</h3><p>Độ khô x là khối lượng pha hơi chia cho khối lượng hỗn hợp. Một kilôgam dòng vào mang x kg hơi và (1 − x) kg nước. Nếu nước ra là lỏng bão hòa cùng áp suất, h<sub>vào</sub> − h<sub>ra</sub> = x(h<sub>g</sub> − h<sub>f</sub>). Khi học flash ở QTSH3, x trên giản đồ thường chỉ thành phần pha lỏng, nên luôn đọc lại định nghĩa.</p>
+          <p class="where">Giả thiết nước ra là lỏng bão hòa ở cùng áp suất. Tra <a href="https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=3">Bảng hơi NIST [3], hàng 110 °C</a>. Đối chiếu bài tập QTSH2 <a href="qtsh2.html#N1-E24">N1-E24</a>.</p>
+        </aside>
+        
+        <article class="question" aria-labelledby="q-bai-iii-c-1">
+          <h3 id="q-bai-iii-c-1"><span class="qnum">Câu 1.</span> Em lấy số 2 229,6 kJ/kg ở đâu, và nó áp dụng cho khối lượng nào?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Ở 143,27 kPa tuyệt đối, nhiệt độ bão hòa xấp xỉ 110 °C. Tại hàng 110 °C, cột Δh cho 2 229,6 kJ/kg. Đây là nhiệt mà 1 kg hơi bão hòa nhả khi ngưng thành lỏng bão hòa cùng áp suất.</p><p class="question-link"><a href="qtsh2.html#N1-E17">Làm phép tính ngược, suy độ khô từ enthalpy của hơi ẩm.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Một kilôgam hỗn hợp ẩm nhả được bao nhiêu nhiệt?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Giả sử nước ra là lỏng bão hòa và bỏ qua tổn thất. Enthalpy vào bằng 0,90h<sub>g</sub> + 0,10h<sub>f</sub>, enthalpy ra bằng h<sub>f</sub>. Hiệu bằng 0,90(h<sub>g</sub> − h<sub>f</sub>) = 2 006,64 kJ/kg hỗn hợp.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-iii-c-1"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-iii-c-2">
+          <h3 id="q-bai-iii-c-2"><span class="qnum">Câu 2.</span> Từ 78 kW, làm sao tính lượng cấp? Tại sao có hai kết quả gần 140 và 126 kg/h?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>78 kW là 78 kJ mỗi giây. Hỗn hợp cần cấp bằng 78/2 006,64 = 0,03887 kg/s, khoảng 139,9 kg/h. Phần pha hơi thực sự ngưng bằng 0,90 × 0,03887 = 0,03498 kg/s, khoảng 125,9 kg/h.</p><p class="question-link"><a href="qtsh2.html#N1-E24">Phân biệt lưu lượng hơi ẩm cấp với khối lượng pha hơi ngưng.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Nếu hứng toàn bộ nước ra trong một giờ, em sẽ cân được bao nhiêu?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Khoảng 139,9 kg nếu ngưng hết và thu kín, vì khoảng 14,0 kg lỏng đã đi vào cùng hơi. Thay ngược 0,03498 × 2 229,6 cho xấp xỉ 78 kW.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-iii-c-2"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-iii-c-3">
+          <h3 id="q-bai-iii-c-3"><span class="qnum">Câu 3.</span> Nếu hơi vào ẩm hơn, hoặc hơi ra vẫn chưa ngưng hết thì thay đổi gì?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Với độ khô vào 0,80, cùng áp suất, tải nhiệt và trạng thái lỏng bão hòa ra, mỗi kilôgam cấp chỉ nhả 0,80 × 2 229,6 kJ. Lưu lượng cần tăng lên khoảng 157,4 kg/h.</p><p class="question-link"><a href="qtsh2.html#N1-T08">Theo dõi enthalpy khi độ khô thay đổi ở áp suất cố định.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Nếu đầu ra còn pha hơi và đề chỉ cho độ khô đầu vào?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Ở cùng áp suất bão hòa, nhiệt nhả trên một kilôgam là (x<sub>vào</sub> − x<sub>ra</sub>)h<sub>fg</sub>. Cần biết thêm độ khô hoặc enthalpy ra. Nếu nước ngưng bị làm nguội tiếp, dùng h<sub>vào</sub> − h<sub>ra</sub>.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-iii-c-3"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <div class="recap"><h3>Chốt lại</h3><p>Nếu thầy đổi từ lưu lượng sang khối lượng, hãy hỏi thời gian vận hành. Chạy ổn định t giờ thì khối lượng hỗn hợp cấp xấp xỉ 139,9t kg.</p></div>
+        <aside class="sources" aria-label="Đọc tiếp"><h3>Đọc tiếp</h3><ul><li><a href="qtsh2.html#N1-E24">QTSH2 · Ngưng tụ khi hơi vào bị ẩm</a></li><li><a href="https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=3" target="_blank" rel="noopener noreferrer">[3] NIST · Bảng 1, dòng 110 °C</a></li><li><a href="qtsh3.html#K5">QTSH3 · Phân biệt độ khô với thành phần pha</a></li></ul></aside>
+        <nav class="pager" aria-label="Chuyển phần"><a href="#bai-iii-ab" data-go>← Phần trước</a><a href="#bai-iv" data-go>Phần tiếp →</a></nav>
+      </section>
+      <section class="chapter" id="bai-iv" aria-labelledby="title-bai-iv">
+        <p class="locator">Phần 6 / 8</p>
+        <h2 id="title-bai-iv" tabindex="-1">Bài IV · Tìm hai nhiệt độ ra bằng ε–NTU</h2>
+        <div class="intro"><p>Ống đã dài 6,45 m. Cần dự đoán hai nhiệt độ ra. Ôn cân bằng hai dòng [1, chương 4] và phương pháp hiệu quả trao đổi nhiệt [2, mục 3.3].</p></div>
+        <aside class="origin" aria-label="Cơ sở và nguồn bài học">
+          <h3>Từ kích thước tới hiệu quả</h3><p>Đặt Cᵣ = C<sub>min</sub>/C<sub>max</sub> và z = exp[−NTU(1 − Cᵣ)]. Với hai dòng ngược chiều, Cᵣ ≠ 1, ε = (1 − z)/(1 − Cᵣz). NTU = UA/C<sub>min</sub> so khả năng truyền nhiệt của thiết bị với suất nhiệt dung nhỏ nhất. Trong hấp thu ở QTSH3, HTU × NTU cho chiều cao lớp đệm.</p>
+          <p class="where">Sổ tay QTSH2 · <a href="qtsh2.html#N5-tra">N5-tra</a>, tr. 52–57. Lienhard [2], mục 3.3. Singh &amp; Heldman [1], ví dụ 4.20.</p>
+        </aside>
+        
+        <article class="question" aria-labelledby="q-bai-iv-1">
+          <h3 id="q-bai-iv-1"><span class="qnum">Câu 1.</span> Vì sao chưa thể thay số trực tiếp vào công thức LMTD ở bài này?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Cả hai nhiệt độ ra đều chưa biết. Dữ kiện có sẵn là nhiệt độ vào, lưu lượng, nhiệt dung riêng và tích UA. Phương pháp ε–NTU dùng các dữ kiện này để tìm tải nhiệt trước, rồi cân bằng riêng từng dòng để suy ra nhiệt độ ra.</p><p class="question-link"><a href="qtsh2.html#N5-T10">Phân biệt bài thiết kế diện tích và bài kiểm tra một thiết bị đã có.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Suất nhiệt dung C có phải là nhiệt dung riêng không?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>C bằng lưu lượng khối lượng nhân nhiệt dung riêng, tính bằng kW/K. Thực phẩm có C = 2,00 kW/K, nước có C = 4,18 kW/K. Cùng nhận hoặc nhả một công suất, dòng có C nhỏ sẽ đổi nhiệt độ nhiều hơn.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-iv-1"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-iv-2">
+          <h3 id="q-bai-iv-2"><span class="qnum">Câu 2.</span> Vì sao công suất cực đại là 140 kW và tại sao phải dùng C nhỏ hơn?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Chênh lệch hai nhiệt độ vào là 70 K. Trong giới hạn lý tưởng, dòng có C nhỏ hơn mới có thể tiến sát nhiệt độ vào của dòng kia trước. Vì thế Q̇<sub>max</sub> = 2,00 × 70 = 140 kW.</p><p class="question-link"><a href="qtsh2.html#N5-E20">Tính khoảng cách từ tải thực đến giới hạn nhiệt động.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Nếu dùng C của nước để tính cực đại thì có gì vô lý?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Kết quả 292,6 kW đòi hỏi thực phẩm tăng 146,3 K, tức ra ở 166,3 °C. Điều đó vượt nhiệt độ cao nhất của nguồn nước là 90 °C.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-iv-2"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-iv-3">
+          <h3 id="q-bai-iv-3"><span class="qnum">Câu 3.</span> Từ chiều dài ống, em đi tới hai nhiệt độ ra như thế nào?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>A = πDL = 1,01316 m². Với C<sub>min</sub>/C<sub>max</sub> = 0,47847 và NTU = UA/C<sub>min</sub> = 1,01316, quan hệ ngược chiều cho ε = 0,57172. Công suất thực bằng ε × 140 = 80,041 kW. Thực phẩm ra ở 20 + 80,041/2,00 = 60,02 °C. Nước ra ở 90 − 80,041/4,18 = 70,85 °C.</p><p class="question-link"><a href="qtsh2.html#N5-E16">Tự tìm hai nhiệt độ ra bằng hiệu quả trao đổi nhiệt.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">ε bằng 57,2% có nghĩa là 42,8% nhiệt thất thoát không?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>ε so công suất thực với giới hạn 140 kW. Trong cân bằng lý tưởng, toàn bộ 80,041 kW nước tỏa ra đều truyền cho thực phẩm.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-iv-3"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <div class="recap"><h3>Chốt lại</h3><p>Đối chiếu Bài II. Ống chỉ dài thêm 6 mm nên nhiệt độ ra 60,02 °C rất gần mục tiêu 60 °C.</p></div>
+        <aside class="sources" aria-label="Đọc tiếp"><h3>Đọc tiếp</h3><ul><li><a href="qtsh2.html#N5-E16">QTSH2 · Tìm hai nhiệt độ ra bằng ε–NTU</a></li><li><a href="qtsh2.html#N5-tra">QTSH2 · Nguồn về hiệu quả trao đổi nhiệt</a></li><li><a href="qtsh3.html#K3-tra">QTSH3 · Đối chiếu NTU trong hấp thu</a></li></ul></aside>
+        <nav class="pager" aria-label="Chuyển phần"><a href="#bai-iii-c" data-go>← Phần trước</a><a href="#bai-v" data-go>Phần tiếp →</a></nav>
+      </section>
+      <section class="chapter" id="bai-v" aria-labelledby="title-bai-v">
+        <p class="locator">Phần 7 / 8</p>
+        <h2 id="title-bai-v" tabindex="-1">Bài V · Theo dõi chất khô, nước và hai dòng hơi</h2>
+        <div class="intro"><p>Vẽ hai khoang của nồi. Phía nước táo có nhập liệu F, dịch cô P, hơi thứ V. Khoang gia nhiệt nhận hơi đốt S và xả nước ngưng [1, mục 8.3, ví dụ 8.2].</p></div>
+        <aside class="origin" aria-label="Cơ sở và nguồn bài học">
+          <h3>Tách biên vật chất và biên năng lượng</h3><p>Phía dịch có F = P + V và Fx<sub>F</sub> = Px<sub>P</sub>. Xét cả nồi: hơi đốt ngưng cung cấp nhiệt Q̇ = Ph<sub>P</sub> + Vh<sub>V</sub> − Fh<sub>F</sub>. Sang nồi đun của tháp chưng, làm lại cùng bước chọn biên và ghi từng dòng qua biên trước khi tính tải nhiệt.</p>
+          <p class="where">Sổ tay QTSH2 · <a href="qtsh2.html#N6-tra">N6-tra</a>, phần cô đặc một nồi, tr. 49–56. Singh &amp; Heldman [1], chương 8, ví dụ 8.2 và công thức (8.7).</p>
+        </aside>
+        
+        <article class="question" aria-labelledby="q-bai-v-1">
+          <h3 id="q-bai-v-1"><span class="qnum">Câu 1.</span> Vì sao bắt đầu từ chất khô và chỉ đưa F, P, V vào cân bằng phía nước táo?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Chất khô được giữ trong dịch cô nếu bỏ qua bay hơi chất tan và cuốn giọt. Mỗi giây có 0,67 × 0,11 = 0,07370 kg chất khô vào. Suy ra P = 0,07370/0,75 = 0,09827 kg/s và V = F − P = 0,57173 kg/s. Hơi đốt ở khoang riêng.</p><p class="question-link"><a href="qtsh2.html#N6-E01">Thử cân bằng riêng chất khô trước khi tính hơi thứ.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Kiểm tra ngay bằng nước được không?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Nước vào là 0,59630 kg/s, nước giữ trong sản phẩm là 0,02457 kg/s. Cộng nước trong dịch cô với lượng hơi thứ thì thu đúng nước vào.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-v-1"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-v-2">
+          <h3 id="q-bai-v-2"><span class="qnum">Câu 2.</span> Tại sao ở bài này không thể chỉ lấy lưu lượng nhập liệu nhân cₚΔT?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Phần lớn nước đã chuyển pha. Với cùng mốc enthalpy, tải nhiệt bằng Ph<sub>P</sub> + Vh<sub>V</sub> − Fh<sub>F</sub> ≈ 1 395,08 kW. Ước tính enthalpy lỏng bằng cₚ tương ứng nhân độ tăng nhiệt từ mốc. Tra enthalpy hơi thứ ở 62,2 °C.</p><p class="question-link"><a href="qtsh2.html#N6-T03">Tách tải gia nhiệt nhập liệu và tải làm bay hơi nước.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Vì sao hơi đốt và hơi thứ được tra ở hai điều kiện?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Hơi đốt ngưng trong khoang gia nhiệt ở 304,42 kPa, còn hơi thứ sinh ra ở phía dịch sôi 62,2 °C. Giả thiết độ tăng nhiệt độ sôi không đáng kể cho phép tra hơi thứ theo nhiệt độ này.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-v-2"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-bai-v-3">
+          <h3 id="q-bai-v-3"><span class="qnum">Câu 3.</span> Em dùng hai hiệu số nào để lần lượt tính lượng hơi đốt và diện tích?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Hiệu enthalpy ngưng của hơi đốt là 2 162,49 kJ/kg, nên S = 1 395,08/2 162,49 = 0,64513 kg/s. Hơi đốt ngưng ở khoảng 134 °C, cao hơn dịch sôi 71,8 K. Với U = 0,943 kW/(m²·K), diện tích bằng 1 395,08/(0,943 × 71,8) ≈ 20,60 m².</p><p class="question-link"><a href="qtsh2.html#N6-E10">Tính lượng nước tách được trên mỗi kilôgam hơi đốt.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Nếu thầy ghi 0,853 và hỏi đó có phải hiệu suất sử dụng hơi?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Em nêu mẫu số. V/F = 0,853 là phần khối lượng nhập liệu đã bay hơi. Hiệu suất sử dụng hơi là V/S = 0,8862 kg nước bay hơi/kg hơi đốt.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="bai-v-3"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <div class="recap"><h3>Chốt lại</h3><p>Nhánh gia nhiệt chứa hỗn hợp lỏng–hơi có khối lượng riêng thấp hơn nhánh hồi. Chênh lệch cột áp duy trì tuần hoàn tự nhiên.</p></div>
+        <aside class="sources" aria-label="Đọc tiếp"><h3>Đọc tiếp</h3><ul><li><a href="qtsh2.html#N6-E01">QTSH2 · Tính dịch cô và hơi thứ</a></li><li><a href="qtsh2.html#N6-E10">QTSH2 · Mức sử dụng hơi đốt</a></li><li><a href="qtsh3.html#K6-T12">QTSH3 · Cân bằng vào–ra ở nồi đun</a></li></ul></aside>
+        <nav class="pager" aria-label="Chuyển phần"><a href="#bai-iv" data-go>← Phần trước</a><a href="#thi-thu" data-go>Phần tiếp →</a></nav>
+      </section>
+      <section class="chapter" id="thi-thu" aria-labelledby="title-thi-thu">
+        <p class="locator">Phần 8 / 8</p>
+        <h2 id="title-thi-thu" tabindex="-1">Vấn đáp thử · Đổi dữ kiện ngay tại bàn</h2>
+        <div class="intro"><p>Nhờ một người đọc câu chính rồi hỏi tiếp. Mỗi lượt trả lời trong 45–60 giây. Trước khi bấm máy, chỉ dòng đang xét, nêu giả thiết và dự đoán chiều thay đổi.</p></div>
+        <aside class="origin" aria-label="Cơ sở và nguồn bài học">
+          <h3>Bốn ý để trả lời trước bảng</h3><p>Mỗi lượt chọn một câu, che lời đáp và trả lời thành tiếng trong 45–60 giây. Dành 15 giây cho câu hỏi tiếp. Ghi lại chỗ đầu tiên mình bí: đối tượng cân bằng, giả thiết, quan hệ vật lý hay đơn vị. Mở bài tập web tương ứng rồi tự giải lại từ đề.</p>
+          <p class="where">Ba câu dưới đây liên kết năm bài đã học. Mỗi câu yêu cầu đối chiếu kết quả hoặc thay đổi một giả thiết.</p>
+        </aside>
+        
+        <article class="question" aria-labelledby="q-thi-thu-1">
+          <h3 id="q-thi-thu-1"><span class="qnum">Câu 1.</span> Bài I và III. Cả hai đều dùng hơi ngưng. Có thể lấy chung một nhiệt ẩn không?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Bài I cho trực tiếp 2 000 kJ/kg. Tải 280 kW cần 0,140 kg/s, tức 504 kg/h hơi. Bài III dùng áp suất để tra 2 229,6 kJ/kg pha hơi. Vì dòng cấp có độ khô 0,90 nên phải quy nhiệt ẩn về mỗi kilôgam hỗn hợp.</p><p class="question-link"><a href="qtsh2.html#N1-T09">Theo riêng pha hơi và pha lỏng trong bình ngưng.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Nếu em trả lời Bài III là 125,9 kg/h, phép tính ấy đang đo gì?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Đó là khối lượng pha hơi ngưng trong một giờ. Chia cho 0,90 mới được lưu lượng hỗn hợp cấp, khoảng 139,9 kg/h.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="thi-thu-1"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-thi-thu-2">
+          <h3 id="q-thi-thu-2"><span class="qnum">Câu 2.</span> Bài II. Đổi chiều chảy nhưng vẫn buộc thực phẩm ra ở 60 °C. Nước sẽ ra nóng hơn hay nguội hơn?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Cùng tải 80 kW, cùng nhiệt độ vào và lưu lượng nước nên nước vẫn ra ở 70,86 °C. Đổi chiều làm thay đổi cách ghép nhiệt độ hai đầu, do đó thay đổi LMTD và chiều dài cần thiết.</p><p class="question-link"><a href="qtsh2.html#N5-E02">Ghép hai đầu ống sau khi đổi cách bố trí dòng.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Ở Bài IV, ống dài 6,45 m. Tại sao chưa thể chép sẵn nhiệt độ ra từ Bài II?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Ở Bài IV, diện tích đã được ấn định và hai nhiệt độ ra đều là ẩn. Em dùng ε–NTU để dự đoán ra 60,02 °C và 70,85 °C rồi mới đối chiếu.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="thi-thu-2"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <article class="question" aria-labelledby="q-thi-thu-3">
+          <h3 id="q-thi-thu-3"><span class="qnum">Câu 3.</span> Bài III(b). Nếu thành ống đóng cáu, em còn lấy hᵢ ≈ Uᵢ được không?</h3>
+          <details class="model">
+            <summary>Đối chiếu câu trả lời</summary>
+            <div class="answer"><p>Phải thêm nhiệt trở cáu vào mạch. Khi giữ diện tích và điều kiện đối lưu, tổng trở tăng nên Uᵢ giảm. Muốn tách hᵢ từ Uᵢ, cần biết thêm nhiệt trở lớp cáu.</p><p class="question-link"><a href="qtsh2.html#N3-E09">Quy nhiệt trở cáu bẩn về cùng mặt ống trước khi cộng.</a></p></div>
+            <details class="challenge">
+              <summary>Giảng viên hỏi tiếp</summary>
+              <p class="follow">Bài V. Nếu U giảm 20%, còn tải nhiệt và chênh lệch nhiệt độ giữ nguyên?</p>
+              <details class="follow-answer">
+                <summary>Xem lời giải thích</summary>
+                <div class="answer"><p>Từ A = Q̇/(UΔT), diện tích mới bằng 20,60/0,80 = 25,75 m². Nhu cầu hơi đốt theo cân bằng năng lượng vẫn như cũ nếu hiệu enthalpy ngưng không đổi.</p></div>
+              </details>
+            </details>
+            <label class="grade"><input type="checkbox" data-key="thi-thu-3"> Đã tự trả lời được cả hai câu</label>
+          </details>
+        </article>
+        <div class="recap"><h3>Chốt lại</h3><p>Tự chấm bốn điểm mỗi lượt. Dành một điểm cho mỗi ý gồm chọn đúng dòng, nêu giả thiết, viết phương trình kèm đơn vị và kiểm tra kết quả.</p></div>
+        <aside class="sources" aria-label="Đọc tiếp"><h3>Đọc tiếp</h3><ul><li><a href="qtsh2.html#N1-T09">QTSH2 · Bình ngưng hơi ẩm</a></li><li><a href="qtsh2.html#N5-E17">QTSH2 · Tự vẽ bố trí dòng</a></li><li><a href="qtsh3.html#K2-tra">QTSH3 · Trở lực trong truyền khối</a></li></ul></aside>
+        <nav class="pager" aria-label="Chuyển phần"><a href="#bai-v" data-go>← Phần trước</a><a href="#nen-tang" data-go>Về kiến thức nền ↑</a></nav>
+      </section></main></div>
+<script>
+(() => {
+  'use strict';
+  const sections = Array.from(document.querySelectorAll('.chapter'));
+  const links = Array.from(document.querySelectorAll('.sidenav a[href^="#"]'));
+  const nav = document.querySelector('.sidenav');
+  const menu = document.querySelector('.mobile-nav');
+  const grades = Array.from(document.querySelectorAll('.grade input'));
+  const progress = document.querySelector('progress');
+  const storageKey = 'qtsh2-vandap-btl-v1';
+  let learned = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(saved)) learned = new Set(saved);
+  } catch (_) {}
+  function refreshProgress() {
+    const n = grades.filter(c => c.checked).length;
+    progress.max = grades.length;
+    progress.value = n;
+    document.getElementById('count').textContent = 'Đã tự trả lời ' + n + ' / ' + grades.length + ' câu';
+  }
+  grades.forEach(c => {
+    c.checked = learned.has(c.dataset.key);
+    c.addEventListener('change', () => {
+      if (c.checked) learned.add(c.dataset.key); else learned.delete(c.dataset.key);
+      try { localStorage.setItem(storageKey, JSON.stringify([...learned])); } catch (_) {}
+      refreshProgress();
+    });
+  });
+  function show(focus) {
+    const id = location.hash.slice(1);
+    const active = sections.find(s => s.id === id) || sections[0];
+    sections.forEach(s => { s.hidden = s !== active; });
+    links.forEach(l => {
+      if (l.hash.slice(1) === active.id) l.setAttribute('aria-current', 'true');
+      else l.removeAttribute('aria-current');
+    });
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded','false');
+    if (focus) {
+      active.querySelector('h2').focus({ preventScroll: true });
+      window.scrollTo(0,0);
+    }
+  }
+  menu.addEventListener('click', () => {
+    const expanded = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(expanded));
+  });
+  addEventListener('hashchange', () => show(true));
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => {
+    if (location.hash === a.hash) show(true);
+  }));
+  const allDetails = Array.from(document.querySelectorAll('details'));
+  let openBeforePrint = [];
+  addEventListener('beforeprint', () => {
+    openBeforePrint = allDetails.map(d => d.open); allDetails.forEach(d => {d.open=true;});
+  });
+  addEventListener('afterprint', () => {allDetails.forEach((d,i) => {d.open=!!openBeforePrint[i];});});
+  document.documentElement.classList.remove('no-js');
+  show(false);
+  refreshProgress();
+})();
+</script></body></html>
