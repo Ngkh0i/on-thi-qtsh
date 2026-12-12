@@ -14922,13 +14922,51 @@ iframe{width:100%;height:55dvh;border:none}
 
 
 .confirm-slot{margin-bottom:25px}.shelf .bookfile:focus-within{outline:2px solid var(--ac)}.welcome+.actions{margin-bottom:16px}
+
+/* qtsh-open-review-v1 */
+.welcome{background:var(--bg);border-radius:12px}
+.tile,.desk,.problem,.gaps button,.loop{border-radius:12px}
+.tile,.gaps button{border-inline-start:3px solid var(--line)}
+.tile:focus-visible,.tile:hover,.gaps button:hover{border-inline-start-color:var(--ac)}
+.problem .ask{font-size:1.12em;line-height:1.58;text-wrap:pretty}
+.case,.feedback,.carry,.route-card,.hint{border-radius:7px}
+.case,.hint,.route-card,.carry{border-left:3px solid var(--ac)}
+.desk .route-card{margin-block:8px 16px}
+.options button,.reviewline,.number,.delta,.dual,.reused,.nums{font-variant-numeric:tabular-nums}
+.options button{border-radius:8px;line-height:1.53;padding-block:.61em}
+.options button.picked,.options button.bad,.options button.good{box-shadow:inset 3px 0 0 currentColor}
+.options button.bad{box-shadow:inset 3px 0 0 var(--bad)}
+.options button.good{box-shadow:inset 3px 0 0 var(--ok)}
+.dual{margin-top:6px;border:0}
+.dual>summary{width:fit-content;padding:7px 0}
+.dual .buttons button{min-width:2.3em;min-height:2.3em;padding:.35em .55em}
+.dual [aria-pressed=true]{color:var(--hotText);background:var(--hot);border-color:var(--hot)}
+.dual .twins:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:9px 0 0;background:var(--tint);border-block:1px solid var(--line)}
+.twins>div{padding:.65em .78em;overflow-x:auto}
+.twins>div+div{border-inline-start:1px solid var(--line)}
+.twins b,.twins strong,.reused b{color:var(--ac)}
+.twins strong{text-decoration:underline;text-underline-offset:.2em}
+.feedback>.flex{border-bottom:1px solid var(--line);padding-bottom:.55em;margin-bottom:.7em}
+.feedback .steps{padding:0;margin:.6em 0;list-style:none;counter-reset:step}
+.feedback .steps li{position:relative;padding:.15em 0 .15em 2.1em}
+.feedback .steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:.2em;font-weight:650;color:var(--ac);background:var(--tint);border-radius:6px;min-width:1.6em;text-align:center}
+.delta,.reasons .review-focus{border-inline-start:3px solid var(--ac);padding:.5em .8em;background:var(--bg);margin:.6em 0}
+.reasons .review-focus{border-color:var(--bad)}
+.reasons b{white-space:nowrap}
+.reasons p+.review-focus{margin-top:0}
+.reused{margin:.3em 0 .6em;display:grid;gap:.35em}
+.reused button{justify-content:space-between;text-align:left;gap:.6em;font-weight:400}
+.reused b{flex:none}
+.reviewline.needs{border-inline-start:3px solid var(--ac)}
+.reviewline:focus-visible{outline-offset:-3px}
 </script><script id="exam-head">(()=>{
 'use strict';
 const doc=document, Q=(r,s)=>r.querySelector(s), A=(r,s)=>[...r.querySelectorAll(s)];
 const forms={...QTSH_HEAT_FORMS,...QTSH_MASS_FORMS}, book=QTSH_STUDY;
 const h=s=>qtPlay.escape(String(s??'')),rich=t=>book.rendered[t]??h(t),abc=i=>'ABCDE'[i],two=n=>String(n).padStart(2,'0');
 const num=x=>Number(x.toPrecision(7)).toLocaleString('vi-VN',{maximumSignificantDigits:7,useGrouping:false});
-const digits=s=>{const a=s.trim().replace(/−/g,'-').replace(',','.');return /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(a)&&isFinite(+a)?+a:NaN};
+const digits=s=>{let a=String(s).trim().replace('−','-').replace(',','.');
+ if(/^[-+]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(a))a=a.replace(/\s/g,'');return /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(a)&&isFinite(+a)?+a:NaN};
 const seq=n=>Array.from({length:n},(_,i)=>i), shuffled=(arr,seed)=>{const a=arr.slice();for(let i=a.length-1;i;i--){seed=(Math.imul(1664525,seed)+1013904223)>>>0;const j=seed%(i+1);[a[j],a[i]]=[a[i],a[j]]}return a};
 const seed=s=>Array.from(s).reduce((z,ch)=>(Math.imul(z,31)+ch.charCodeAt(0))>>>0,11);
 const equal=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every(i=>b.includes(i));
@@ -15042,7 +15080,7 @@ async function openRoom(el,s,choice){
  if(kind==='fix'){
    deck=[...new Set([...Object.keys(S.revisit),...Object.keys(S.flag)])].filter(k=>all[k]);
    if(!deck.length&&!S.drill?.keys?.length){home();return}
-   if(choice==='tiep-tuc'&&S.drill?.keys?.length&&!S.drill.row.done){deck=S.drill.keys;row=S.drill.row}
+   if(S.drill?.keys?.length&&!S.drill.row.done){deck=S.drill.keys;row=S.drill.row}
    else{if(!deck.length){home();return}row=empty();S.drill={keys:deck,row}}
  }else if(kind==='paper'){
    paper=+choice;deck=papers[paper-1];row=S.papers[paper]??=empty();S.last=paper
@@ -15060,7 +15098,7 @@ function home(){
  const ongoing=([S.last,...seq(7).map(i=>i+1)]).find(i=>S.papers[i]&&!S.papers[i].done);
  const fresh=seq(7).map(i=>i+1).find(i=>!S.papers[i]?.done)||1;
  const hero='<div class="route">'+link('#bat-dau','← Trang học')+'<div class="switch">'+['N','K'].map(c=>link('#on-thi/'+c,courseName(c),c===course?'sel':'')).join('')+'</div>'+link('#thi/'+course,'Thi thử tùy chỉnh ↗')+'</div>'+
- '<section class="welcome"><div><div class="kicker">'+courseName(course)+' · '+(course==='N'?'Truyền nhiệt':'Truyền khối')+'</div><h1>Ôn thi mở tài liệu</h1><p>Thử giải, tra đúng chỗ rồi kiểm tra từng câu. Bạn có thể rời đề và quay lại bất cứ lúc nào.</p><div class="buttons">'+link(href(ongoing||fresh),ongoing?'Tiếp đề '+two(ongoing)+' · Câu '+(S.papers[ongoing].pos+1)+' →':done===7?'Xem lại đề 01 →':'Mở đề '+two(fresh)+' →','primary')+(due?link(href('can-on'),'Ôn câu sai và đã ghim · '+due,'soft'):'')+(pending?link(href('tiep-tuc'),'Tiếp lượt ôn · '+total(S.drill.row)+'/'+S.drill.keys.length,'soft'):'')+'</div></div>'+
+ '<section class="welcome"><div><div class="kicker">'+courseName(course)+' · '+(course==='N'?'Truyền nhiệt':'Truyền khối')+'</div><h1>Ôn thi mở tài liệu</h1><p>Thử giải, tra đúng chỗ rồi kiểm tra từng câu. Bạn có thể rời đề và quay lại bất cứ lúc nào.</p><div class="buttons">'+link(href(ongoing||fresh),ongoing?'Tiếp đề '+two(ongoing)+' · Câu '+(S.papers[ongoing].pos+1)+' →':done===7?'Xem lại đề 01 →':'Mở đề '+two(fresh)+' →','primary')+(due&&!pending?link(href('can-on'),'Ôn câu sai và đã ghim · '+due,'soft'):'')+(pending?link(href('tiep-tuc'),'Tiếp lượt ôn · Còn '+(S.drill.keys.length-total(S.drill.row))+' câu','soft'):'')+'</div></div>'+
  '<div class="dial" style="--pc:'+pct(seen,350)+'%"><div><b>'+seen+'<small> / 350</small></b><span>câu đã chấm</span></div></div></section>';
  const continuous='<section class="loop"><div class="infinity" aria-hidden="true">∞</div><div><h2>Luyện liên tục</h2><p>Câu sai hoặc cần gợi ý sẽ trở lại sau vài câu khác. '+(S.seen?'Đã luyện '+S.seen+' lượt.':'Không giới hạn số lượt.')+'</p></div>'+link(href('lien-tuc'),S.loop.id?'Luyện tiếp →':'Bắt đầu →','outline')+'</section>';
  const tiles=papers.map((ks,i)=>{
@@ -15086,18 +15124,92 @@ function choices(){
  }).join('')+'</div>'
 }
 function answerLabel(x){return x.options?x.order.map((j,i)=>x.right.includes(j)?abc(i):'').filter(Boolean).join(', '):num(x.value)+' '+x.unit}
+
+// qtsh-open-review-v1. Comparison uses printed letters, never the scored inputs.
+function dualMarkup(x) {
+ const keys=x.order.map((j,i)=>'<button type="button" aria-pressed="false" data-twin="'+j+'">'+abc(i)+'</button>').join('');
+ return '<details class="dual"><summary>So hai phương án</summary><div class="buttons">'+keys+
+   '<small>Chọn hai chữ để so, vẫn giữ đáp án của bạn.</small></div><div class="twins" aria-live="polite"></div></details>';
+}
+function dualPick(button) {
+ const box=button.closest('.dual');
+ if(!box||snapshot())return;
+ const keys=(box.dataset.pair||'').split(' ').filter(Boolean);
+ const key=button.dataset.twin, at=keys.indexOf(key);
+ if(at!==-1)keys.splice(at,1);
+ else{if(keys.length===2)keys.shift();keys.push(key)}
+ box.dataset.pair=keys.join(' ');
+ for(const b of A(box,'[data-twin]'))b.setAttribute('aria-pressed',String(keys.includes(b.dataset.twin)));
+ const out=Q(box,'.twins');
+ Q(box,'small').textContent=keys.length===2?'Chọn chữ khác để thay phương án đầu.':
+   keys.length?'Chọn thêm một phương án.':'So sánh riêng, không đổi đáp án.';
+ if(keys.length<2){out.replaceChildren();return}
+ const options=keys.map(k=>active.options[+k]);
+ const tokens=options.map(t=>t.match(/[+−-]?\d+(?:[ \u202f\u00a0]\d{3})*(?:,\d+)?|[\p{L}\p{M}\p{N}]+|\s+|./gu)||[]);
+ const [a,b]=tokens,limit=Math.min(a.length,b.length);
+ let from=0,end=0;
+ while(from<limit&&a[from]===b[from])from++;
+ while(end+from<limit&&a[a.length-end-1]===b[b.length-end-1])end++;
+ out.innerHTML=options.map((t,i)=>{
+   const u=tokens[i],cut=u.length-end;
+   const value=rich(t)!==h(t)?rich(t):h(u.slice(0,from).join(''))+'<strong>'+h(u.slice(from,cut).join(''))+'</strong>'+h(u.slice(cut).join(''));
+   return '<div><b>'+abc(active.order.indexOf(+keys[i]))+'.</b> '+value+'</div>';
+ }).join('');
+}
+function contrastAnswer(x,a) {
+ if(a.show||a.blank||a.pass)return '';
+ const input=row.inputs[x.key];
+ if(x.options){
+   const letters=test=>x.order.map((j,i)=>test(j)?abc(i):'').filter(Boolean).join(', ');
+   const extra=letters(j=>input?.includes(j)&&!x.right.includes(j));
+   const missing=letters(j=>!input?.includes(j)&&x.right.includes(j));
+   const keep=letters(j=>input?.includes(j)&&x.right.includes(j));
+   const result=x.right.length===1?['Bạn chọn '+extra,'Đáp án '+missing]:
+     [keep&&'Giữ '+keep,extra&&'Chọn thừa '+extra,missing&&'Còn thiếu '+missing];
+   return '<p class="delta">'+result.filter(Boolean).join(' · ')+'.</p>';
+ }
+ const v=digits(String(input??'')),t=x.value;
+ if(!Number.isFinite(v))return '';
+ const factor=v*t>0?Math.max(v/t,t/v):NaN;
+ const near=n=>Math.abs(factor/n-1)<.01;
+ let clue='';
+ if(v*t<0)clue='Hai giá trị ngược dấu. Xem lại chiều dương và thứ tự lấy hiệu.';
+ else if(near(60)||near(3600))clue='Hai kết quả chênh khoảng '+(near(60)?'60':'3 600')+' lần. Kiểm tra giây, phút và giờ trong phép tính.';
+ else if(near(1000))clue='Hai kết quả chênh khoảng 1 000 lần. Đối chiếu tiền tố của đơn vị đầu vào và đầu ra.';
+ else if(near(100))clue='Hai kết quả chênh khoảng 100 lần. Kiểm tra cách đổi phần trăm và đơn vị.';
+ else if(x.tol===0)clue='Đề yêu cầu kết quả chính xác. Kiểm tra quy tắc làm tròn của đại lượng cần tìm.';
+ else clue='Sai số cho phép là ±'+num(x.tol)+' '+x.unit+'. Giữ đủ chữ số ở các bước trung gian.';
+ const gap=Math.abs(v-t);
+ return '<div class="delta"><b>'+h('Bạn nhập '+String(input).trim()+' '+x.unit)+
+  (Number.isFinite(gap)?h(' · '+(v>t?'Cao':'Thấp')+' hơn '+num(gap)+' '+x.unit):'')+'</b><p>'+h(clue)+'</p></div>';
+}
+function answerReasons(x,a) {
+ if(!x.reasons)return '';
+ const picks=row.inputs[x.key]||[];
+ const rows=x.order.map((j,i)=>{
+   const yes=x.right.includes(j),on=picks.includes(j),focus=!a.blank&&!a.show&&yes!==on;
+   const state=focus?(yes?'Còn thiếu':'Đã chọn sai'):(yes?'Đúng':'Sai');
+   return {focus,line:'<p class="'+(focus?'review-focus':'')+'"><b>'+abc(i)+' · '+state+'</b> '+rich(x.reasons[j])+'</p>'};
+ });
+ if(!a.pass)rows.sort((a,b)=>Number(b.focus)-Number(a.focus));
+ return '<details class="reasons" '+(!a.pass?'open':'')+'><summary>Vì sao chọn hoặc loại từng ý?</summary>'+rows.map(r=>r.line).join('')+'</details>';
+}
+function caseMemory(x,notes) {
+ if(!x.stem)return '';
+ // Carry only verified previous results from this attempt, without revealing future steps.
+ const prior=deck.slice(0,ptr).map((k,i)=>({x:all[k],i,a:row.answers[k]}))
+   .filter(r=>r.a?.pass&&r.x?.stem===x.stem&&!r.x.options);
+ if(!prior.length&&!notes)return '';
+ const carried=prior.length?'<div class="reused">'+prior.map(r=>'<button type="button" data-at="'+r.i+'"><span>Câu '+two(r.i+1)+' · '+h(r.x.q)+'</span><b>'+h(answerLabel(r.x))+' ↗</b></button>').join('')+'</div>':'';
+ return fold(carried+(notes?'<div class="memo-read">'+h(notes)+'</div>':''),prior.length?'Kết quả đã tính'+(notes?' và nháp chung':'')+' · '+prior.length+' câu':'Xem nháp chung của tình huống');
+}
+
 function solution(){
  const a=snapshot(),x=active;if(!a)return '';
- const miss=!a.blank&&x.options&&x.right.length>1&&!a.pass&&!a.show?x.right.filter(i=>!row.inputs[x.key]?.includes(i)).length:0;
- const hint=a.pass?'Đúng rồi':a.show?'Đã xem cách giải':a.blank?'Bỏ trống':'Cần xem lại';
- let number='';
- if(!a.show&&!a.blank&&!x.options&&!a.pass){
-   const v=digits(row.inputs[x.key]),ratio=v/x.value;
-   number='<p>'+(v*x.value<0?'Kiểm tra lại quy ước chiều và dấu.':Math.abs(ratio-1000)<15||Math.abs(ratio-.001)<.00002?'Hai kết quả chênh khoảng 1.000 lần. Kiểm tra lại tiền tố đơn vị.':'Kết quả của bạn '+(v>x.value?'cao':'thấp')+' hơn đáp án '+num(Math.abs(v-x.value))+' '+h(x.unit)+'.')+'</p>'
- }
- const explanation=x.reasons?'<details class="reasons" '+(!a.pass?'open':'')+'><summary>Giải thích từng lựa chọn</summary>'+x.order.map((j,i)=>'<p><b>'+abc(i)+' · '+(x.right.includes(j)?'Đúng':'Sai')+'</b> '+rich(x.reasons[j])+'</p>').join('')+'</details>':'';
+ const hint=a.show?'Đã xem lời giải':a.blank?'Bỏ trống':a.pass?(a.aid?'Đúng với gợi ý':'Tự giải đúng'):'Cần xem lại';
+ const number=contrastAnswer(x,a),explanation=answerReasons(x,a);
  const steps=x.steps?.length?'<ol class="steps">'+x.steps.map(t=>'<li>'+h(t)+'</li>').join('')+'</ol>':'';
- return '<section class="feedback '+(a.pass?'good':'bad')+'" tabindex="-1" role="status"><div class="flex"><b>'+hint+' · '+h(answerLabel(x))+'</b><small>'+(a.aid&&!a.show?'Có gợi ý':'')+'</small></div>'+number+(miss?'<p>Bạn bỏ sót '+miss+' ý đúng.</p>':'')+steps+'<p>'+rich(x.why)+'</p>'+explanation+
+ return '<section class="feedback '+(a.pass?'good':'bad')+'" tabindex="-1" role="status"><div class="flex"><b>'+hint+' · '+h(answerLabel(x))+'</b><small>'+(a.aid&&!a.show&&!a.pass?'Có gợi ý':'')+'</small></div>'+number+steps+'<p>'+rich(x.why)+'</p>'+explanation+
  '<div class="carry"><b>Gặp lại dạng này</b><p>'+rich(x.card?.inference||packageData.look[x.c].trap)+'</p></div><div class="buttons">'+(!x.options?'<button type="button" class="soft" data-cell="'+h(x.q+' → '+answerLabel(x))+'">Ghi kết quả vào nháp</button>':'')+btn('pair','Thử mô hình A/B','soft')+btn('flow','Theo quy trình →','soft')+(kind==='loop'?'':btn('again','Tự giải lại','text'))+'</div></section>'
 }
 function strip(){
@@ -15118,13 +15230,13 @@ function question(scroll=true,keep=false){
  const source=x.stem?'<section class="case"><div class="flex"><b>'+h(x.title)+'</b>'+(x.rows?btn('data','Bảng số liệu ↗','text'):'')+'</div><p>'+h(x.stem)+'</p></section>':'';
  const submit=btn('grade','Kiểm tra','primary')+btn('hint','Gợi ý','soft')+btn('reveal','Xem giải · 0 điểm','text');
  const lastNotes=S.notes[noteKey()];
- const carried=x.stem&&lastNotes?fold('<div class="memo-read">'+h(lastNotes)+'</div>','Xem nháp chung của tình huống'):'';
+ const carried=caseMemory(x,lastNotes);
  const top='<div class="head course">'+link(href(),'← '+courseName(course)+' · '+heading)+'<span class="saved">'+(saved?'Tự lưu trên thiết bị':'Chưa lưu được')+'</span>'+(l?tag(progress):btn('map',progress+' ▾','outline','aria-expanded="'+navOpen+'"'))+(l||row.done?'':btn('finish',f?'Tổng kết':'Nộp đề','text'))+'</div>';
  const confirm=confirming?'<aside class="confirm"><b>'+ (r.n===deck.length?'Bạn đã chấm đủ các câu.':'Còn '+(deck.length-r.n)+' câu chưa chấm. Câu đã nhập sẽ được chấm khi nộp, câu trống tính 0 điểm.')+'</b><div class="buttons">'+btn('submit','Chấm và tổng kết','primary')+btn('cancel','Tiếp tục giải','soft')+'</div></aside>':'';
  const content='<div class="problem"><div class="flex"><div class="kicker">'+(l?'Lượt '+(S.seen+(a?0:1)):'Câu '+two(ptr+1)+' / '+deck.length)+' · '+labelType(x)+'</div>'+btn('flag',S.flag[k]?'◆ Đã ghim':'◇ Ghim câu','text','aria-pressed="'+!!S.flag[k]+'"')+'</div>'+source+carried+
- '<form class="solve"><h2 class="ask" tabindex="-1">'+rich(x.q)+'</h2>'+choices()+'<div role="alert" class="warning"></div></form>'+
+ '<form class="solve"><h2 class="ask" tabindex="-1">'+rich(x.q)+'</h2>'+choices()+(!a&&x.options?dualMarkup(x):'')+'<div role="alert" class="warning"></div></form>'+
  (!a?'<div class="buttons actions">'+submit+'</div>':'')+'<div class="hints"></div>'+solution()+
- '<div class="foot">'+(l?'':btn('prev','← Trước','outline',ptr===0?'disabled':''))+(l?'':btn('map','Danh sách','text'))+btn('next',l?(a?'Câu tiếp →':'Bỏ qua →'):last?(row.done?'Kết quả →':'Tổng kết →'):'Tiếp →',a?'primary':'outline')+'</div><small class="meta">'+h(x.source)+(a?' · '+h(x.id)+' · '+h(title(x.id)):'')+'</small></div>';
+ '<div class="foot">'+(l?'':btn('prev','← Trước','outline',ptr===0?'disabled':''))+(l?'':row.done?btn('finish','Về kết quả','text'):btn('map','Danh sách','text'))+btn('next',l?(a?'Câu tiếp →':'Bỏ qua →'):last?(row.done?'Kết quả →':'Tổng kết →'):'Tiếp →',a?'primary':'outline')+'</div><small class="meta">'+h(x.source)+(a?' · '+h(x.id)+' · '+h(title(x.id)):'')+'</small></div>';
  q('.page').innerHTML=top+(!l?'<div class="trail"><i style="width:'+pct(r.n,deck.length)+'%"></i></div>':'')+strip()+confirm+'<div class="workspace">'+content+'<aside class="desk"><div class="tabs"></div><div class="shelf"></div></aside></div>';
  if(!a&&row.help[k])showHint();
  switchTab(sideTab,false);
@@ -15165,10 +15277,10 @@ function summary(){
   if(e.blank)t++
  }
  const weak=Object.entries(matter).filter(([,r])=>r.wrong).sort(([,a],[,b])=>a.ok/a.n-b.ok/b.n);
- const missed=deck.filter(k=>!row.answers[k]?.pass||row.answers[k].aid);
+ const missed=deck.filter(k=>!row.answers[k]?.pass||row.answers[k].aid||S.flag[k]);
  const review=deck.map((k,j)=>{
   const x=all[k],e=row.answers[k]||{};
-  return '<button data-visit="'+j+'" class="reviewline"><b class="'+(e.pass?'yes':'no')+'">'+two(j+1)+' · '+(e.pass?e.aid?'Có gợi ý':'Đúng':e.show?'Xem giải':e.blank?'Bỏ trống':'Sai')+'</b><span>'+h(x.q)+'</span><small>'+h(x.id)+' ↗</small></button>'
+  return '<button data-visit="'+j+'" class="reviewline'+(missed.includes(k)?' needs':'')+'"><b class="'+(e.pass?'yes':'no')+'">'+two(j+1)+' · '+(e.pass?e.aid?'Có gợi ý':'Đúng':e.show?'Xem giải':e.blank?'Bỏ trống':'Sai')+'</b><span>'+h(x.q)+'</span><small>'+(S.flag[k]?'Đã ghim · ':'')+h(x.id)+' ↗</small></button>'
  }).join('');
  q('.page').innerHTML='<div class="route">'+link(href(),'← Bộ đề')+tag(courseName(course))+'</div><section class="welcome"><div><div class="kicker">'+(kind==='paper'?'Đề '+two(paper):'Ôn trọng điểm')+' · Đã nộp</div><h1>'+num(10*a.ok/deck.length)+' / 10</h1><p>Đúng '+a.ok+'/'+deck.length+' câu · '+a.solo+' câu tự giải đúng · '+a.help+' câu dùng gợi ý hoặc xem giải · '+t+' câu bỏ trống.</p><small>Mỗi câu có cùng trọng số. Chọn nhiều ý cần đúng đủ. Xem đáp án trước tính 0 điểm. Tra bảng được phép.</small></div><div class="dial" style="--pc:'+pct(a.ok,deck.length)+'%"><div><b>'+pct(a.ok,deck.length)+'%</b><span>đúng</span></div></div></section><div class="buttons actions">'+(missed.length?btn('target','Làm lại '+missed.length+' câu cần ôn','primary'):'')+link(href('lien-tuc'),'Luyện liên tục →','outline')+(kind==='paper'?btn('restart','Làm lại cả đề','text'):'')+'</div><div class="confirm-slot"></div>'+
  (weak.length?'<h2>Nên ôn trước</h2><div class="gaps">'+weak.map(([c,r])=>'<button data-visit="'+deck.indexOf(r.wrong)+'"><b>'+h(c)+' · '+h(lesson(c))+'</b><p>'+h(packageData.look[c].trap)+'</p><small>'+r.ok+'/'+r.n+' đúng · Xem lại →</small></button>').join('')+'</div>':'')+
@@ -15201,6 +15313,7 @@ function togglePick(b){
 function click(e){
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const ds=b.dataset;
+ if(ds.twin!=null){dualPick(b);return}
  if(ds.pick!=null){togglePick(b);return}
  if(ds.visit!=null){jump(+ds.visit);return}
  if(ds.at!=null){jump(+ds.at);return}
@@ -15228,7 +15341,7 @@ function click(e){
   case 'again':{
     train([key]);break
   }
-  case 'target':train(deck.filter(k=>!row.answers[k]?.pass||row.answers[k].aid));break;
+  case 'target':train(deck.filter(k=>!row.answers[k]?.pass||row.answers[k].aid||S.flag[k]));break;
   case 'restart':q('.confirm-slot').innerHTML='<div class="confirm"><b>Làm lượt mới sẽ thay kết quả cũ của đề này. Sổ nháp và câu ghim vẫn được giữ.</b><div class="buttons">'+btn('new','Làm lượt mới','primary')+btn('stay','Hủy','soft')+'</div></div>';break;
   case 'new':if(kind==='paper'){row=S.papers[paper]={...empty(),notes:row.notes};S.last=paper;store();question()}break;
   case 'stay':q('.confirm-slot').innerHTML='';break;
@@ -15243,7 +15356,16 @@ function click(e){
 }
 function train(keys){
  if(!keys.length)return;
- S.drill={keys,row:empty()};store();
+ const prior=S.drill;
+ if(prior?.keys?.length&&!prior.row.done){
+   // Reuse the queue. Keep every other scored row, draft, note and hint.
+   // Only questions explicitly requested for a fresh try are reopened.
+   for(const k of keys)if(prior.row.answers[k]){
+     delete prior.row.answers[k];delete prior.row.inputs[k];delete prior.row.help[k];
+   }
+   keys=[...new Set([...keys,...prior.keys])];prior.keys=keys;prior.row.pos=0;
+ }else S.drill={keys,row:empty()};
+ store();
  if(kind==='fix'&&location.hash===href('tiep-tuc')){row=S.drill.row;deck=keys;navOpen=confirming=false;question()}
  else location.hash=href('tiep-tuc')
 }
@@ -15251,7 +15373,7 @@ function keys(e){
  if(view!=='question'||e.target.closest('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
  if(e.key==='ArrowRight'&&!confirming)next();
  else if(e.key==='ArrowLeft'&&kind!=='loop')jump(ptr-1);
- else if(/^[1-5]$/.test(e.key))qa('[data-pick]')[+e.key-1]?.click();
+ else if(/^[1-5]$/.test(e.key))qa(e.target.closest('.dual')?'[data-twin]':'[data-pick]')[+e.key-1]?.click();
  else return;e.preventDefault();e.stopPropagation()
 }
 function input(e){

@@ -43,6 +43,150 @@
     }
   });
 })();
+
+;(() => {
+  // Follow the book's own datum-to-step links. A repeated number in a different
+  // stream must never be inferred to be the same measurement.
+  function init() {
+    if (!['QTSH2', 'QTSH3'].includes(document.body.dataset.subject) ||
+        !document.querySelector('.study-exercise .essay-steps')) return;
+    const records = new WeakMap();
+    const all = (root, selector) => Array.from(root.querySelectorAll(selector));
+    const plain = el => {
+      const copy = el.cloneNode(true);
+      for (const n of all(copy, '.datum-symbol,.term-en,.equation-parts')) n.remove();
+      return copy.textContent.trim().replace(/\s+/g, ' ');
+    };
+    function record(item) {
+      if (records.has(item)) return records.get(item);
+      // Intermediate derivations may have no anchor but still occupy a reader step.
+      const steps = all(item, '.essay-steps > li');
+      const rows = all(item, '.study-prompt .datum-map dl > div[id]').map(node => ({
+        node, id: node.id, word: plain(node.querySelector('dt')),
+        steps: all(node, 'a.datum-step').map(a => document.getElementById(a.hash.slice(1))).filter(s => steps.includes(s))
+      }));
+      const words = all(item, '.study-prompt a.datum-link');
+      for (const row of rows) row.wordLinks = words.filter(a => a.hash.slice(1) === row.id);
+      for (const step of steps) {
+        const links = rows.filter(r => r.steps.includes(step) && r.wordLinks.length);
+        for (const given of all(step, '.step-givens strong')) {
+          if (given.closest('a') || given.querySelector('a')) continue;
+          const text = plain(given);
+          const match = links.filter(r => r.word === text);
+          if (match.length !== 1) continue;
+          // Preserve inline MathML and bilingual labels, including in the step reader.
+          given.dataset.bookDatum = match[0].id;
+          given.tabIndex = 0;
+          given.setAttribute('role', 'link');
+          given.title = 'Đối chiếu dữ kiện này trong đề bài';
+        }
+      }
+      const data = {item, steps, rows, zones: all(item,'.study-prompt .item-sketch svg [data-region]')};
+      records.set(item, data);
+      return data;
+    }
+    function mark(data, steps) {
+      const {item,rows,zones} = data;
+      for (const node of all(item, '.bk-match,.bk-zone,.bk-step')) node.classList.remove('bk-match','bk-zone','bk-step');
+      if (!steps.length || !item.querySelector(':scope > .worked-answer[open]')) return;
+      const keys = new Set();
+      for (const step of steps) {
+        step.classList.add('bk-step');
+        const note = step.querySelector('.process-step-note[data-region]');
+        if (note) keys.add(note.dataset.region);
+      }
+      for (const row of rows) {
+        if (!row.steps.some(s => steps.includes(s))) continue;
+        for (const n of [row.node,...row.wordLinks]) n.classList.add('bk-match');
+      }
+      for (const zone of zones) {
+        if (keys.has(zone.dataset.region) && !zone.closest('.process-solution-overlay')) zone.classList.add('bk-zone');
+      }
+    }
+
+    function track(event) {
+      const t = event.target.closest?.('.essay-steps > li,.datum-step,.datum-link,.datum-map dl > div');
+      const item = t?.closest('.study-exercise');
+      if (!item || !item.querySelector(':scope > .worked-answer[open]')) return;
+      if (event.type === 'pointerover' && t.contains(event.relatedTarget)) return;
+      const data = record(item);
+      if (data.steps.includes(t)) mark(data,[t]);
+      else if (t.classList.contains('datum-step')) {
+        const step = document.getElementById(t.hash.slice(1));
+        if (data.steps.includes(step)) mark(data,[step]);
+      } else {
+        const row = data.rows.find(r => r.node === t || r.wordLinks.includes(t));
+        if (row) mark(data,row.steps);
+      }
+    }
+    document.addEventListener('pointerover',track);
+    document.addEventListener('focusin',track);
+    document.addEventListener('toggle',event => {
+      const details = event.target;
+      if (!details.matches('.study-exercise > .worked-answer') || window.matchMedia('print').matches) return;
+      const data = record(details.parentElement);
+      const start = data.steps.find(s => s.matches(':target,:focus')) || data.steps[0];
+      mark(data,details.open && start ? [start] : []);
+    },true);
+
+    // Use the existing dialog and step selector. Pilots have their own division
+    // into steps, so the numbering of the printed answer must not be applied.
+    let session;
+    function syncReader() {
+      if (!session) return;
+      const {reader,data} = session;
+      const index = reader.querySelector('#step-reader-select')?.selectedIndex;
+      const current = data.steps[index];
+      // A successful previous attempt deliberately folds the current givens away.
+      // Do not reveal them by highlighting the statement until the learner opens it.
+      const visible = all(reader,'.rs-work > .step-givens [data-book-datum],.rs-work > details[open] > .step-givens [data-book-datum]');
+      const ids = new Set(visible.map(n => n.dataset.bookDatum).filter(id =>
+        data.rows.some(r => r.id === id && r.steps.includes(current))));
+      for (const n of all(reader, '.rs-ref-scroll [data-reader-origin],.rs-statement [data-reader-link]')) {
+        n.classList.toggle('bk-match',ids.has(n.dataset.readerOrigin || n.dataset.readerLink));
+      }
+    }
+    document.addEventListener('click', event => {
+      const launch = event.target.closest?.('button[data-step-reader]');
+      if (!launch) return;
+      const item = document.getElementById(launch.dataset.stepReader);
+      if (!item?.matches('.study-exercise') || item.closest('[data-mock]') || window.qtshPilot?.[item.id]) return;
+      const data = record(item);
+      requestAnimationFrame(() => {
+        const reader = document.querySelector('dialog.qtsh-reader[open]');
+        if (!reader) return;
+        const observer = new MutationObserver(syncReader);
+        session = {reader,data};
+        observer.observe(reader,{childList:true,subtree:true,attributeFilter:['open']});
+        reader.addEventListener('close',() => { observer.disconnect(); session = null; },{once:true});
+        syncReader();
+      });
+    },true);
+    function goBack(event) {
+      if (event.type === 'keydown' && event.key !== 'Enter') return;
+      const from = event.target.closest?.('[data-book-datum]');
+      if (!from || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const id = from.dataset.bookDatum;
+      const reader = from.closest('dialog.qtsh-reader');
+      let dest;
+      if (reader) {
+        reader.querySelector('[data-mode="main"]:not([aria-pressed="true"])')?.click();
+        dest = all(reader,'.rs-statement [data-reader-link]').find(a => a.dataset.readerLink === id);
+      } else {
+        const item = from.closest('.study-exercise');
+        if (item) dest = record(item).rows.find(row => row.id === id)?.wordLinks[0];
+      }
+      if (!dest) return;
+      event.preventDefault();
+      dest.focus({preventScroll:true});
+      dest.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+    document.addEventListener('keydown',goBack);
+    document.addEventListener('click',goBack);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
 </script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QTSH 2 · Luyện vấn đáp BTL</title><meta name="theme-color" content="#344f58"><style>
 :root{color-scheme:light;--ink:light-dark(#332a25,#f3e7db);--muted:light-dark(#695549,#d9c9bc);--paper:light-dark(#fffbf6,#201c19);--outer:light-dark(#fff3e8,#2c241f);--line:light-dark(#ddc7b7,#655245);--accent:light-dark(#86401f,#efb38a);--pale:light-dark(#f9e5d3,#2c241f);--serif:Cambria,'Times New Roman',serif;--sans:Inter,'Segoe UI',Arial,sans-serif}
@@ -246,6 +390,85 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
   .qtsh-mode-picker select { min-height: 2rem; }
 }
 @media print { .qtsh-mode-picker { display: none !important; } }
+
+/* A quiet reading surface shared by the books, desk, reference and oral guide. */
+@media screen {
+  :root {--q26-edge:#b37c56;--q26-good:#225d52;--q26-wrong:#913b2c;--q26-shadow:#663a1712;--q26-veil:#fffaf499}
+  html[data-theme=dark]{--q26-edge:#cc9069;--q26-good:#a4dcc8;--q26-wrong:#ffae91;--q26-shadow:#09040238;--q26-veil:#3d302680}
+  body {text-rendering:optimizeLegibility}
+  :is(h1,h2,h3,h4) {text-wrap:balance}
+  a {text-underline-offset:.17em;text-decoration-thickness:.065em}
+  :is(button,input,select,summary,a):focus-visible {outline:2px solid var(--q26-good);outline-offset:3px}
+  :is(header .bar,.site-nav,.topbar .inner) {font-variant-numeric:tabular-nums}
+  :is(.site-nav, .topbar, body>header:has(.bar)){box-shadow:0 3px 14px var(--q26-shadow)}
+  .qtsh-mode-picker select {border-radius:6px}
+  .qtsh-mode-picker select:hover {border-color:var(--accent,#86401f)}
+  :is(.study-exercise,.mock-question,.mock,.working-line,.chapter-title,.case,details) {scroll-margin-top:5rem}
+  :is(.mock,.study-exercise,.formula-pack,.working-line,.study-prompt,table) {font-variant-numeric:tabular-nums}
+  :is(.mock,.study-exercise) :is(h2,h4) {text-wrap:pretty}
+  .mock .mock-controls{border-radius:.32rem;border:1px solid var(--rule);border-left:4px solid var(--q26-edge);box-shadow:0 4px 14px var(--q26-shadow)}
+  .mock .mock-clock{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .mock .mock-controls :is([data-begin],[data-finish]){background:var(--accent,#86401f);color:var(--leaf,#fffaf4);border:1px solid var(--accent);border-radius:5px;font-weight:600}
+  .mock>h3{border-inline-start:3px solid var(--q26-edge);padding-inline-start:.72rem}
+  .question .option-list{gap:.45rem .85rem}
+  .question .option-list .option{padding:.42rem .62rem;border-radius:.36rem;box-shadow:inset 0 0 0 1px var(--line,#dec4ae);line-height:1.52}
+  .question:enabled .option-list .option:hover,.question .option-list .option:focus-within{box-shadow:inset 0 0 0 1px var(--q26-edge)}
+  .question:enabled .option-list .option:has(input:checked){box-shadow:inset 3px 0 var(--accent),inset 0 0 0 1px var(--q26-edge);background:var(--tint)}
+  .question legend>strong:first-child {color:var(--accent,#86401f)}
+  :is(.study-exercise,.mock) :where(input:checked + span) {font-weight:600}
+  :is(.study-exercise,.mock) :is(button,summary):focus-visible {outline-offset:3px}
+  :where(main, .oral-shell) :is(th,td){text-wrap:pretty}
+  ::selection{background:#e9b98e;color:#2f2116}
+  @media(prefers-reduced-motion:no-preference){
+    :where(.topbar,.site-nav,.mock,.study-exercise, .home-start, .hero-text,.ph-lesson,.bank-main) :is(button,a,summary){
+      transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease
+    }
+  }
+}
+
+@media screen {
+  :is(.study-exercise,.qtsh-reader) .step-givens [data-book-datum] {
+    cursor:pointer;
+    text-decoration:underline dotted var(--muted);
+    text-underline-offset:.19em;
+  }
+  :is(.study-exercise,.qtsh-reader) .step-givens [data-book-datum]:is(:hover,:focus-visible) {
+    color:var(--accent);
+    text-decoration-style:solid;
+  }
+  :is(.study-exercise,.qtsh-reader) .step-givens [data-book-datum]:focus-visible,
+  .qtsh-reader .rs-statement button[data-reader-link]:focus {
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+  .study-exercise .worked-answer[open] .essay-steps > li.bk-step {
+    box-shadow:inset 3px 0 0 var(--accent);
+    background:color-mix(in srgb,var(--accent) 5%,transparent);
+  }
+  .study-exercise .essay-steps > li.bk-step::marker { color:var(--accent); font-weight:700; }
+  .study-exercise .essay-steps > li > .step-content { padding-inline:.45em; }
+  .study-exercise .study-prompt .datum-link.bk-match,
+  .qtsh-reader .rs-statement button[data-reader-link].bk-match {
+    color:var(--accent);
+    background:color-mix(in srgb,var(--accent) 12%,transparent);
+    text-decoration:underline solid;
+    text-underline-offset:.18em;
+    border-color:transparent;
+  }
+  .study-exercise .datum-map dl > div.bk-match,
+  .qtsh-reader .rs-ref-scroll dl > div.bk-match {
+    background:color-mix(in srgb,var(--accent) 8%,transparent);
+    box-shadow:-3px 0 0 var(--accent);
+  }
+  .study-exercise .study-prompt .item-sketch svg .bk-zone {
+    outline:2px dashed #884322;
+    outline-offset:2px;
+  }
+  .study-exercise .study-prompt .item-sketch svg .bk-zone text {
+    fill:#743318;
+    font-weight:700;
+  }
+}
 </style></head>
 <body><header class="top"><div class="top-in"><h1>QTSH 2 · Luyện vấn đáp</h1><div class="oral-tools"><a href="qtsh2.html">← Sổ tay QTSH2</a><label class="qtsh-mode-picker"><span>Giao diện</span><select aria-label="Giao diện" data-color-mode><option value="light">Sáng</option><option value="dark">Tối</option><option value="system" selected>Theo thiết bị</option></select></label></div></div></header>
 <div class="layout"><nav class="sidenav" aria-label="Mục lục ôn tập"><h2>Nội dung ôn</h2>
@@ -256,7 +479,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 <main class="reader"><p class="instruction">Trả lời thành tiếng trước khi mở đáp án. Sau đó thử câu hỏi tiếp và đánh dấu những câu mình đã giải thích được.</p>
       <section class="chapter" id="nen-tang" aria-labelledby="title-nen-tang">
         <p class="locator">Phần 1 / 8</p>
-        <h2 id="title-nen-tang" tabindex="-1">Từ nguyên lý đến phương trình<!--qtsh-edition--><small data-qtsh-edition="v027" style="display:inline-block;margin-inline-start:.65em;font:normal 10pt/1.25 Arial,sans-serif;color:#654c3e">Phiên bản v027<span class="web-only"> · <a href="https://ngkh0i.github.io/on-thi-qtsh/phi%C3%AAn%20b%E1%BA%A3n%20c%C5%A9/index.html">Lịch sử</a></span></small><!--/qtsh-edition--></h2>
+        <h2 id="title-nen-tang" tabindex="-1">Từ nguyên lý đến phương trình<!--qtsh-edition--><small data-qtsh-edition="v028" style="display:inline-block;margin-inline-start:.65em;font:normal 10pt/1.25 Arial,sans-serif;color:#654c3e">Phiên bản v028<span class="web-only"> · <a href="https://ngkh0i.github.io/on-thi-qtsh/phi%C3%AAn%20b%E1%BA%A3n%20c%C5%A9/index.html">Lịch sử</a></span></small><!--/qtsh-edition--></h2>
         <div class="intro"><p>Trước khi bấm máy, hãy chỉ dòng nóng, dòng lạnh, chiều truyền nhiệt và đại lượng cần tìm. Đọc cân bằng năng lượng [1, chương 3–4], nhiệt trở và thiết bị trao đổi nhiệt [2, mục 2.3, 3.2–3.3].</p></div>
         <aside class="origin" aria-label="Cơ sở và nguồn bài học">
           <h3>Nhìn vào đại lượng</h3><p>Vẽ biên bao quanh thiết bị. Dòng khối lượng mang năng lượng qua biên dưới dạng enthalpy riêng h (kJ/kg). Tích ṁh có đơn vị kW. Trong một dòng lỏng không đổi pha, gần đúng Δh = cₚΔT.</p>
