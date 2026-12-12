@@ -1097,7 +1097,159 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
  .qr-desk:not(.qr-still) :is(.ph-worked[open] .step-content,.qr-dialog[open] #qr-inner>.qr-model,.qr-dtop+.qr-inner,.at-question){animation:qr-read .22s ease-out}
  @keyframes qr-read{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
 }
-}</style></head>
+}</style><style id="qtsh-v026-layout">
+@media screen {
+html.qr-ui #qr-dialog[data-view=model] {width:min(1190px,96vw);max-height:95dvh}
+html.qr-ui #qr-dialog[data-view=model] .qr-dtop {padding-block:9px}
+html.qr-ui #qr-dialog[data-view=model] #qr-inner {padding-block:12px 15px}
+html.qr-ui #qr-dialog[data-view=model] .qr-modelnav {margin-bottom:12px}
+html.qr-ui #qr-dialog[data-view=model] #qr-simchoice {padding-block:8px}
+#qr-dialog .qr-model .vlab {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start;line-height:1.45;font-family:var(--qr-sans)}
+#qr-dialog .vlab :is(.vl-left,.vl-right) {min-width:0}
+#qr-dialog .vlab .vl-left :is(.qrh-desc,.qrm-intro) {color:var(--qr-muted);font:400 14px/1.5 var(--qr-sans);margin:8px 0 0}
+#qr-dialog .vlab .qrm-intro {border-top:1px solid var(--qr-line);padding-top:10px}
+#qr-dialog .vlab .qrh-controls {margin:9px 0 0;gap:5px 16px}
+#qr-dialog .vlab .qrh-controls label {font-size:14px}
+#qr-dialog .vlab :is(.qrh-controls input,.qrm-controls input) {min-height:23px;height:24px}
+#qr-dialog .vlab .qrm-controls {padding-top:2px}
+#qr-dialog .vlab .qrm-tools {justify-content:start;margin-bottom:7px}
+#qr-dialog .vlab .qrm-reset {margin-left:auto}
+#qr-dialog .vlab :is(.qrm-tools button,.qrh-bar button) {font-size:13px;min-height:32px;padding:4px 10px}
+#qr-dialog .vlab .qrh-buttons {width:100%}
+#qr-dialog .vlab .qrh-buttons button {font:600 14px/1.35 var(--qr-sans);min-height:32px;padding:5px 12px}
+#qr-dialog .vlab .qrh-buttons button[aria-pressed=true] {color:var(--qr-teal)}
+#qr-dialog .vlab .qrh-stage.big svg {width:145%;max-width:none}
+#qr-dialog .vlab .vl-heading,#qr-dialog .vlab .vl-line,#qr-dialog .vlab .vl-actions {display:flex;align-items:center;gap:7px 12px;justify-content:space-between;flex-wrap:wrap}
+#qr-dialog .vlab .vl-heading span {font:600 16px/1.4 var(--qr-sans);color:var(--qr-ink)}
+#qr-dialog .vlab .vl-heading .vl-result {font:600 20px/1.4 var(--qr-sans);font-variant-numeric:tabular-nums;color:var(--qr-accent)}
+html.qr-ui[data-theme] body #qr-dialog .vlab .vl-chart {cursor:crosshair;display:block;width:100%;height:auto;margin:5px 0;max-width:none;max-height:none;padding:0;border:0;box-shadow:none;touch-action:none;user-select:none;background:transparent!important;filter:none!important;overflow:visible}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart text {font:500 13px var(--qr-sans)!important;fill:var(--qr-muted)!important;stroke:none!important;letter-spacing:normal!important;font-variant-numeric:tabular-nums}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart :is(path,polyline){stroke-width:1;stroke:var(--qr-line);fill:none;stroke-linejoin:round;stroke-linecap:round}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart .vl-fill {fill:var(--qr-accent);opacity:.08}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart .vl-curve {stroke:var(--qr-accent);stroke-width:2.8}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart .vl-stem {stroke:var(--qr-accent);stroke-width:14;opacity:.22;stroke-linecap:butt}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart .vl-dot {fill:var(--qr-accent)}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart .vl-trace {stroke:var(--qr-accent);stroke-width:1.6;stroke-dasharray:3 4}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart .vl-point {fill:var(--qr-paper);stroke:var(--qr-accent);stroke-width:3}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart .vl-limit {stroke:var(--qr-accent);stroke-dasharray:3 3}
+html.qr-ui[data-theme] body #qr-dialog .vl-chart .vl-threshold {stroke:var(--qr-orange);stroke-dasharray:5 5;stroke-width:1.5}
+#qr-dialog .vlab .vl-line {justify-content:space-between;gap:6px}
+#qr-dialog .vlab .vl-mark {display:inline-flex;align-items:center;gap:7px;font:600 14px/1.45 var(--qr-sans);color:var(--qr-orange)}
+#qr-dialog .vlab .vl-mark::before {content:'';width:24px;border-top:2px dashed currentColor}
+#qr-dialog .vlab .vl-study button {display:inline-flex;align-items:center;gap:8px;width:auto;min-height:34px;background:var(--qr-paper);border:1px solid var(--qr-line);border-radius:8px;color:var(--qr-accent);font:600 14px/1.35 var(--qr-sans);padding:6px 12px;cursor:pointer;box-shadow:none}
+#qr-dialog .vlab .vl-study button:hover {background:var(--qr-tint);border-color:var(--qr-accent)}
+#qr-dialog .vlab .vl-study button[data-lab=check] {background:var(--qr-button);color:var(--qr-type);border-color:var(--qr-button)}
+#qr-dialog .vlab .vl-study button[data-lab=run]::before {content:'';border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+#qr-dialog .vlab .vl-study button[data-lab=run][aria-pressed=true]::before {border:0;background:currentColor;width:9px;height:9px}
+#qr-dialog .vlab .vl-task {margin:12px 0;border-top:1px solid var(--qr-line);padding:9px 0 0}
+#qr-dialog .vlab .vl-task p {margin:0 0 10px;color:var(--qr-ink);font:600 15px/1.5 var(--qr-sans)}
+#qr-dialog .vlab .vl-actions {justify-content:start;gap:8px}
+#qr-dialog .vlab .vl-actions small {font:400 13px/1.45 var(--qr-sans);color:var(--qr-muted);margin-left:auto}
+#qr-dialog .vlab :is(.vl-help,.vl-report) {margin-top:9px;color:var(--qr-muted);font:500 14px/1.5 var(--qr-sans)}
+#qr-dialog .vlab .vl-report {color:var(--qr-orange)}
+#qr-dialog .vlab .vl-report[data-ok=true] {color:var(--qr-teal)}
+#qr-dialog .vlab :is(.qrh-math,.qrm-result) {margin:12px 0 0;border-left:3px solid var(--qr-accent);border-radius:0 8px 8px 0;padding:10px 13px;font:400 14px/1.55 var(--qr-sans);font-variant-numeric:tabular-nums}
+#qr-dialog .vlab .qrh-math div {font:500 15px/1.55 var(--qr-sans)}
+#qr-dialog .vlab .qrh-math div:last-child,#qr-dialog .vlab .qrm-result strong {color:var(--qr-accent);font-weight:700}
+#qr-dialog .vlab .qrm-proof {margin-top:4px}
+#qr-dialog .vlab .qrm-proof .qrm-math {font:400 14px/1.5 var(--qr-sans)}
+html.qr-ui #qr-dialog[data-view=model] #qr-inner .qr-disclaimer {font:400 13px/1.5 var(--qr-sans);margin-top:10px}
+@media (max-width:940px){
+ #qr-dialog .qr-model .vlab {grid-template-columns:minmax(0,1fr)}
+}
+}
+
+/* Reuse the handbook palette and reading preferences. */
+@media print{.qb26-frame,.qb26-calc,.qb26-btn,.qb26-oral-run,.qb26-frame::backdrop{display:none!important}}
+@media screen{
+html.qr-ui:has(.qb26-frame[open]){overflow:hidden}
+.qr-ui :is(.qb26-frame,.qb26-oral-run,.qb26-calc,.qb26-btn), .qr-ui :is(.qb26-frame,.qb26-oral-run,.qb26-calc) *{box-sizing:border-box}
+.qr-ui .qb26-frame [hidden],.qr-ui .qb26-calc [hidden]{display:none!important}
+html.qr-ui body .qb26-btn,html.qr-ui body :is(.qb26-oral-run,.qb26-frame,.qb26-calc) :is(select,input[type=text]){
+  display:inline-flex;flex:none;justify-content:center;align-items:center;max-width:100%;min-height:38px;
+  padding:7px 13px;border:1px solid var(--qr-line);border-radius:9px;
+  font:600 14px/1.4 var(--qr-sans);text-decoration:none;color:var(--qr-accent);
+  background:var(--qr-paper);margin:0;cursor:pointer;box-shadow:none
+}
+html.qr-ui body .qb26-btn:not(:disabled):hover{border-color:var(--qr-accent);background:var(--qr-tint);color:var(--qr-accent)}
+html.qr-ui body .qb26-btn:is(.qb26-solid,[aria-pressed=true],.qb26-foot>.qb26-btn:last-child){background:var(--qr-button);color:var(--qr-type);border-color:var(--qr-button)}
+html.qr-ui body .qb26-btn:disabled{opacity:.5;cursor:default}
+html.qr-ui body .study-context>.qb26-launch{background:var(--qr-tint);min-height:34px;margin-block:4px 10px}
+html.qr-ui body .qb26-btn:focus-visible,html.qr-ui body :is(.qb26-frame,.qb26-calc,.qb26-oral-run) :focus-visible{outline:2px solid var(--qr-orange);outline-offset:2px}
+.qr-ui dialog.qb26-frame{
+  width:min(1250px,95vw);max-width:95vw;max-height:92dvh;padding:0;margin:auto;
+  overflow:hidden;background:var(--qr-paper);color:var(--qr-ink);font:400 calc(16px * var(--qr-scale))/var(--qr-leading) var(--qr-sans);
+  border:1px solid var(--qr-line);border-radius:20px;box-shadow:0 24px 80px #081a2445
+}
+.qr-ui dialog.qb26-frame[open]{display:flex;flex-direction:column}
+.qr-ui dialog.qb26-frame::backdrop{background:#0a1c28a8;backdrop-filter:blur(3px)}
+.qr-ui .qb26-toolbar,.qr-ui .qb26-foot,.qr-ui .qb26-speakmeta{
+  display:flex;align-items:center;gap:14px;justify-content:space-between;flex:none
+}
+.qr-ui .qb26-toolbar,.qr-ui .qb26-foot{padding:16px 24px}
+.qr-ui .qb26-toolbar{border-bottom:1px solid var(--qr-line)}
+.qr-ui .qb26-toolbar h2{margin:0;flex:none;font:600 25px/1.2 var(--qr-serif);color:var(--qr-ink);padding:0;border:0}
+.qr-ui .qb26-selectors,.qr-ui .qb26-hand,.qr-ui .qb26-oral-run{display:flex;gap:9px;align-items:center;min-width:0;flex-wrap:wrap}
+html.qr-ui .qb26-frame .qb26-selectors{flex:1;flex-wrap:nowrap;padding-inline:8px;max-width:75%}
+html.qr-ui body .qb26-frame .qb26-selectors select:last-child{min-width:0;flex:1}
+.qr-ui .qb26-write .qb26-body{min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;height:min(740px,80dvh)}
+.qr-ui .qb26-problem,.qr-ui .qb26-work,.qr-ui .qb26-speak .qb26-body{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:24px 28px;overflow-wrap:anywhere}
+.qr-ui .qb26-problem{background:var(--qr-bg);border-right:1px solid var(--qr-line)}
+.qr-ui .qb26-foot{grid-column:1/-1;border-top:1px solid var(--qr-line)}
+.qr-ui .qb26-foot .qb26-hand{justify-content:center}
+.qr-ui .qb26-frame .qb26-eyebrow{
+  display:block;font:700 13px/1.5 var(--qr-sans);letter-spacing:.065em;text-transform:uppercase;color:var(--qr-orange);
+  margin:0 0 14px
+}
+.qr-ui .qb26-frame .qb26-pad{
+  display:block;resize:vertical;margin:0;width:100%;min-height:125px;height:clamp(145px,29dvh,320px);
+  color:var(--qr-ink);background:var(--qr-paper);border:1px solid var(--qr-line);border-radius:12px;
+  padding:15px 17px;font:inherit;line-height:1.7
+}
+.qr-ui .qb26-frame .qb26-pad::placeholder{color:var(--qr-muted);opacity:.92}
+.qr-ui .qb26-saved{display:block;margin:8px 0 15px;font:400 13px/1.5 var(--qr-sans);color:var(--qr-muted)}
+.qr-ui .qb26-frame .qb26-stem p,.qr-ui .qb26-frame .qb26-compare p,.qr-ui .qb26-frame .qb26-key p{
+  line-height:var(--qr-leading);margin:0 0 .8em;color:var(--qr-ink)
+}
+.qr-ui .qb26-frame .qb26-stem .process-context{color:var(--qr-muted);font-size:.93em}
+.qr-ui .qb26-frame .qb26-stem .item-sketch{display:block;margin:18px 0 0;width:100%;max-width:none;float:none}
+.qr-ui .qb26-frame .qb26-stem .item-sketch svg{display:block;width:100%;height:auto;max-height:310px;background:#fffaf2;border:1px solid var(--qr-line);border-radius:10px}
+.qr-ui .qb26-frame .qb26-stem figcaption{display:block;margin:11px 0 0;color:var(--qr-muted);font:400 .9em/1.6 var(--qr-sans)}
+.qr-ui .qb26-frame .qb26-stem :is(.sketch-name,.sketch-reading){display:block}
+.qr-ui .qb26-frame .qb26-stem .sketch-givens{display:none}
+.qr-ui .qb26-frame .qb26-compare{border-top:1px solid var(--qr-line);margin-top:18px}
+.qr-ui .qb26-frame .qb26-compare h3{font:600 19px/1.4 var(--qr-sans);color:var(--qr-accent);margin:16px 0 10px}
+.qr-ui .qb26-frame .qb26-compare ol{padding-inline-start:1.6em}
+.qr-ui .qb26-frame .qb26-compare .step-content{min-width:0}
+.qr-ui .qb26-frame .qb26-compare .equation-block{display:block;overflow:auto;max-width:100%;padding:8px 11px;border-radius:8px;color:var(--qr-ink);background:var(--qr-tint)}
+.qr-ui .qb26-frame .qb26-compare .step-givens{color:var(--qr-muted);font-size:.92em}
+
+.qr-ui .qb26-oral-run{margin:0 0 26px;font:500 14px/1.4 var(--qr-sans);color:var(--qr-muted)}
+.qr-ui .qb26-oral-run label{display:inline-flex;align-items:center;gap:6px;margin-inline:4px}
+.qr-ui .qb26-oral-run input{accent-color:var(--qr-accent);width:16px;height:16px}
+.qr-ui dialog.qb26-speak{width:min(755px,93vw)}
+.qr-ui .qb26-speak .qb26-body{padding:26px 32px 32px}
+.qr-ui .qb26-speak .qb26-eyebrow{margin:0}
+.qr-ui .qb26-speak .qb26-clock{font:600 15px/1.5 var(--qr-sans);color:var(--qr-accent);font-variant-numeric:tabular-nums}
+.qr-ui .qb26-speak progress{display:block;height:6px;width:100%;margin:12px 0 18px;accent-color:var(--qr-accent);border:0}
+.qr-ui dialog.qb26-speak .qb26-say{font:500 calc(26px * var(--qr-scale))/1.4 var(--qr-serif);color:var(--qr-ink);margin:16px 0 24px;padding:0;border:0}
+.qr-ui .qb26-key{background:var(--qr-tint);border-radius:12px;padding:18px 22px;margin-bottom:22px}
+.qr-ui .qb26-frame .qb26-key p:last-child{margin-bottom:0}
+.qr-ui .qb26-speak .qb26-hand{justify-content:flex-end}
+.qr-ui .qb26-calc{border-top:1px solid var(--qr-line);margin-top:18px;padding:14px 0 0;font:400 15px/1.55 var(--qr-sans)}
+.qr-ui .qb26-calc summary{font:600 15px/1.5 var(--qr-sans);color:var(--qr-accent);cursor:pointer}
+.qr-ui .qb26-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end;gap:12px;margin-top:14px}
+.qr-ui .qb26-fields label{font:500 13px/1.4 var(--qr-sans);color:var(--qr-muted);min-width:0}
+html.qr-ui body .qb26-fields input[type=text]{display:block;width:100%;font:500 16px/1.4 var(--qr-sans);background:var(--qr-paper);color:var(--qr-ink);margin-top:6px;cursor:text}
+.qr-ui .qb26-calc .qb26-out{display:block;padding:13px 16px;border-radius:10px;background:var(--qr-tint);color:var(--qr-ink);margin:14px 0}
+.qr-ui .qb26-out strong{display:block;color:var(--qr-accent);font-weight:650;font-size:1.1em;margin-bottom:5px}
+.qr-ui .qb26-calc .qb26-out.qb26-error{color:var(--qr-orange)}
+.qr-ui .qb26-ruler{height:5px;border-radius:2px;background:var(--qr-line);position:relative;margin:23px 7px}
+.qr-ui .qb26-ruler::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--qb26-at);background:var(--qr-accent)}
+.qr-ui .qb26-ruler::after{content:"";position:absolute;left:var(--qb26-at);top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--qr-orange);box-shadow:0 0 0 3px var(--qr-paper)}
+}
+
+</style></head>
 <body><header class="top"><div class="top-in"><h1>QTSH 2 · Luyện vấn đáp</h1><div class="oral-tools"><a href="qtsh2.html">← Sổ tay QTSH2</a><label class="qtsh-mode-picker"><span>Giao diện</span><select aria-label="Giao diện" data-color-mode><option value="light">Sáng</option><option value="dark">Tối</option><option value="system" selected>Theo thiết bị</option></select></label></div></div></header>
 <div class="layout"><nav class="sidenav" aria-label="Mục lục ôn tập"><h2>Nội dung ôn</h2>
 <button type="button" aria-controls="section-list" aria-expanded="false" class="mobile-nav">Mục lục ôn tập</button>
@@ -1107,7 +1259,7 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
 <main class="reader"><p class="instruction">Trả lời thành tiếng trước khi mở đáp án. Sau đó thử câu hỏi tiếp và đánh dấu những câu mình đã giải thích được.</p>
       <section class="chapter" id="nen-tang" aria-labelledby="title-nen-tang">
         <p class="locator">Phần 1 / 8</p>
-        <h2 id="title-nen-tang" tabindex="-1">Từ nguyên lý đến phương trình<!--qtsh-edition--><small data-qtsh-edition="v025" style="display:inline-block;margin-inline-start:.65em;font:normal 10pt/1.25 Arial,sans-serif;color:#654c3e">Phiên bản v025<span class="web-only"> · <a href="https://ngkh0i.github.io/on-thi-qtsh/phi%C3%AAn%20b%E1%BA%A3n%20c%C5%A9/index.html">Lịch sử</a></span></small><!--/qtsh-edition--></h2>
+        <h2 id="title-nen-tang" tabindex="-1">Từ nguyên lý đến phương trình<!--qtsh-edition--><small data-qtsh-edition="v026" style="display:inline-block;margin-inline-start:.65em;font:normal 10pt/1.25 Arial,sans-serif;color:#654c3e">Bản xem thử v026<span class="web-only"> · <a href="https://ngkh0i.github.io/on-thi-qtsh/phi%C3%AAn%20b%E1%BA%A3n%20c%C5%A9/index.html">Lịch sử</a></span></small><!--/qtsh-edition--></h2>
         <div class="intro"><p>Trước khi bấm máy, hãy chỉ dòng nóng, dòng lạnh, chiều truyền nhiệt và đại lượng cần tìm. Đọc cân bằng năng lượng [1, chương 3–4], nhiệt trở và thiết bị trao đổi nhiệt [2, mục 2.3, 3.2–3.3].</p></div>
         <aside class="origin" aria-label="Cơ sở và nguồn bài học">
           <h3>Nhìn vào đại lượng</h3><p>Vẽ biên bao quanh thiết bị. Dòng khối lượng mang năng lượng qua biên dưới dạng enthalpy riêng h (kJ/kg). Tích ṁh có đơn vị kW. Trong một dòng lỏng không đổi pha, gần đúng Δh = cₚΔT.</p>
@@ -1915,9 +2067,9 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
       dot(270,155,6,ink,paper)+word(270,197,'150 kg dịch',ink,18)+
       word(315,37,'Khuấy 0,5 kW',ink,16,'start')+word(215,95,'Bể kín',muted,16);
     return [tank+caption(76,100,'Sinh nhiệt','6 kW',hot)+arrow(30,149,146,149,hot,4)+caption(462,100,'Áo lấy đi',n(out)+' kW',blue)+(out?arrow(393,149,510,149,blue,2+out*.32):guide('M393 149H510'))+
-      word(18,262,'Lạnh đi',blue,16,'start')+word(522,262,'Nóng lên',hot,16,'end')+box(107,251,326,8,url('coldhot'),'none',4)+path('M228 246V266',ink,1.6)+dot(228+net*28,255,7,c,c)+word(270,293,'ΔT = '+(dt>0?'+':'')+n(dt)+' °C',c,21),
+      word(18,262,'Lạnh đi',blue,16,'start')+word(522,262,'Nóng lên',hot,16,'end')+box(107,251,326,8,url('coldhot'),'none',4)+path('M228 246V266',ink,1.6)+dot(228+dt*14,255,7,c,c)+word(270,293,'ΔT = '+(dt>0?'+':'')+n(dt)+' °C',c,21),
       [`Công suất ròng = 6 + 0,5 − ${n(out)} = ${n(net)} kW`,`ΔT = ${n(net)} × ${min*60} / (150 × 4) = ${n(dt)} °C`],
-      'Dịch trộn đều, cₚ = 4 kJ/(kg·K). '+(net===0?'Áo lấy đúng 6,5 kW nên nhiệt độ không đổi.':net>0?'Áo chưa lấy hết nhiệt sinh ra và công khuấy. Phần dư làm nóng dịch.':'Áo lấy nhiều hơn tổng nhiệt sinh ra và công khuấy, nên dịch nguội đi.')];
+      'Dịch trộn đều, cₚ = 4 kJ/(kg·K). Vạch đứng ứng với ΔT = 0. '+(net===0?'Áo lấy đúng 6,5 kW nên nhiệt độ không đổi.':net>0?'Áo chưa lấy hết nhiệt sinh ra và công khuấy. Phần dư làm nóng dịch.':'Áo lấy nhiều hơn tổng nhiệt sinh ra và công khuấy, nên dịch nguội đi.')];
   });
   H.N2=model('Vách dày lên, dòng nhiệt thay đổi ra sao?','N2',[['Chiều dày vách',40,10,100,5,'mm'],['Diện tích vách',3,0.5,6,0.5,'m²']],([mm,A],url)=>{
     const w=2.5*mm,x=270-w/2,r=x+w,q=2000/mm;
@@ -1928,7 +2080,7 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
       path(`M${x} 242v21M${x} 252H${r}M${r} 242v21`,ink,1.5)+tip(x,252,180,ink,.7)+tip(r,252,0,ink,.7)+
       word(270,286,n(mm)+' mm',ink,19)+word(20,284,'A = '+n(A)+' m²',muted,16,'start')+word(520,284,n(q*A)+' W',teal,19,'end'),
       [`q = 0,050 × (58 − 18) / ${n(mm/1000,3)} = ${n(q)} W/m²`,`Q̇ = q × ${n(A)} ≈ ${n(q*A)} W`],
-      'Hai mặt được giữ ở nhiệt độ cố định. Tăng bề dày làm giảm nhiệt truyền trên mỗi mét vuông. Tăng diện tích chỉ làm tăng tổng công suất.'];
+      'Hai mặt được giữ ở nhiệt độ cố định. Tăng bề dày làm giảm nhiệt truyền trên mỗi mét vuông. Tăng diện tích làm tăng tổng công suất, còn q trên mỗi mét vuông giữ nguyên.'];
   });
   H.N3=model('Nhiệt độ giảm nhiều nhất ở đâu?','N3',[['Đối lưu phía lạnh',20,10,100,5,'W/(m²·K)'],['Chiều dày vách',20,5,40,5,'mm']],([h,mm],url)=>{
     const r=[.01,mm/500,1/h],sum=r.reduce((a,b)=>a+b),pct=r.map(v=>v/sum);
@@ -1943,9 +2095,9 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
       word(270,225,'Tỷ phần nhiệt trở cũng là tỷ phần ΔT',muted,16)+bars+
       word(98,282,n(100*pct[0],1)+'%',hot,20)+word(270,282,n(100*pct[1],1)+'%',teal,20)+word(442,282,n(100*pct[2],1)+'%',blue,20),
       [`1/U = 1/100 + ${n(mm/1000,3)}/0,50 + 1/${h}`,`U = 1/${n(sum,5)} ≈ ${n(1/sum)} W/(m²·K)`],
-      'Cùng diện tích và cùng dòng nhiệt, đường nhiệt độ giảm nhiều nhất qua lớp có nhiệt trở lớn nhất. Hình biểu diễn độ giảm tương đối giữa hai lưu chất.'];
+      'Ở trạng thái ổn định, cùng diện tích và cùng dòng nhiệt, lớp có nhiệt trở lớn nhất có độ giảm nhiệt độ lớn nhất. Hình biểu diễn độ giảm tương đối giữa hai lưu chất.'];
   });
-  H.N4=model('Tách đối lưu khỏi bức xạ','N4',[['Công suất điện',1040,800,1280,20,'W'],['Bức xạ đo được',80,0,200,10,'W']],([p,rad],url)=>{
+  H.N4=model('Tách đối lưu khỏi bức xạ','N4',[['Công suất điện',1040,800,1280,20,'W'],['Bức xạ ròng',80,0,200,10,'W']],([p,rad],url)=>{
     const conv=p-rad,h=conv/19.2;
     const wall=box(157,54,40,171,url('wall'),hot,5,2)+rep(8,i=>path(`M165 ${67+20*i}l8 8 9 -8 8 8`,hot,2));
     const air=rep(3,i=>flow(`M209 ${73+i*25}C261 ${73+i*25} 269 ${45+i*25} 334 ${45+i*25}`,blue,3)+tip(341,45+i*25,0,blue));
@@ -1955,7 +2107,7 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
       box(27,251,486*conv/p,14,blue)+box(27+486*conv/p,251,486*rad/p,14,hot)+
       word(27,292,'Đối lưu · '+n(100*conv/p,1)+'%',blue,16,'start')+word(513,292,'Bức xạ · '+n(100*rad/p,1)+'%',hot,16,'end'),
       [`Q̇ đối lưu = ${n(p)} − ${n(rad)} = ${n(conv)} W`,`h = ${n(conv)} / [0,40 × (68 − 20)] ≈ ${n(h)} W/(m²·K)`],
-      'Mỗi vị trí thanh trượt là một bộ số đo ở trạng thái ổn định. '+(rad?'Dùng cả công suất điện để tính h sẽ cho kết quả quá cao.':'Khi bức xạ bằng 0, toàn bộ công suất điện truyền sang không khí bằng đối lưu.')];
+      'Mỗi vị trí thanh trượt là một bộ số đo ở trạng thái ổn định. Giả sử không có tổn thất khác. '+(rad?'Dùng cả công suất điện để tính h sẽ cho kết quả quá cao.':'Khi bức xạ bằng 0, toàn bộ công suất điện truyền sang không khí bằng đối lưu.')];
   });
   H.N5=model('Ghép nhiệt độ ở hai đầu ống lồng ống','N5',[
     ['Chiều hai dòng',0,['Ngược chiều','Cùng chiều']],
@@ -1979,8 +2131,8 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
     const grid=rep(5,i=>guide(`M${102+84*i} 107V241`))+guide(`M102 ${y(75)}H438M102 ${y(30)}H438`);
     const curves=path(profile(75,th),hot,3.8)+path(profile(cl,cright),blue,3.8)+
       dot(102,y(75),4,hot)+dot(438,y(th),4,hot)+dot(102,y(cl),4,blue)+dot(438,y(cright),4,blue);
-    const values=word(88,y(75)-8,'75 °C',hot,17,'end')+word(88,y(cl)+18,n(cl,2)+' °C',blue,17,'end')+
-      word(452,y(th)-8,n(th,2)+' °C',hot,17,'start')+word(452,y(cright)+18,n(cright,2)+' °C',blue,17,'start');
+    const values=word(88,y(75)-8,'75 °C',hot,17,'end')+word(88,Math.min(242,y(cl)+18),n(cl,2)+' °C',blue,17,'end')+
+      word(452,y(th)-8,n(th,2)+' °C',hot,17,'start')+word(452,Math.min(242,y(cright)+18),n(cright,2)+' °C',blue,17,'start');
     const starts=[75,th],ends=[cl,cright];
     const gaps=[102,438].map((x,i)=>path(`M${x} ${y(starts[i])}V${y(ends[i])}`,teal,3)).join('');
     return [top+grid+gaps+curves+values+caption(108,268,'ΔT đầu trái',n(dl)+' K',teal)+
@@ -2026,7 +2178,7 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
       (loss?arrow(269,139,269,69,blue,3):'')+word(269,52,(loss?'−':'')+loss+' kg',blue,17)+arrow(219,162,309,162,teal,3)+
       word(268,191,'Kết tinh',teal,16)+word(116,285,'48 kg chất tan',teal,18)+word(416,285,n(cr)+' kg tinh thể',teal,18),
       [`Còn hòa tan = (80 − ${loss}) × ${s}/100 = ${n(diss)} kg`,`Tinh thể khan = 48 − ${n(diss)} = ${n(cr)} kg`],
-      'Mẫu số của độ hòa tan là khối lượng nước còn lại. Chấm tròn tượng trưng cho chất tan trong dung dịch, các khối có cạnh là tinh thể khan.'];
+      'Mẫu số của độ hòa tan là khối lượng nước còn lại. Chấm tròn biểu diễn chất tan còn hòa tan, còn các khối có cạnh là tinh thể khan.'];
   });
   H.N8=model('Bốn trạng thái trong chu trình lạnh','N8',[['Tải lạnh',80,40,160,5,'kW'],['Entanpi cửa đẩy h₂',445,430,480,5,'kJ/kg']],([Q,h2],url)=>{
     const m=Q/160,P=m*(h2-410),qout=Q+P;
@@ -2048,8 +2200,8 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
       word(408,151,'Van',ink,16,'end')+word(408,171,'tiết lưu',ink,16,'end')+word(270,162,'h · kJ/kg',muted,15)+
       word(270,292,'Nhận '+n(Q)+' kW',blue,19)+arrow(183,297,183,262,blue,3)+arrow(357,297,357,262,blue,3),
       [`Lưu lượng = ${n(Q)} / (410 − 250) = ${n(m,5)} kg/s`,
-       `Công nén = ${n(m,5)} × (${h2} − 410) = ${n(P,5)} kW`,
-       `Nhiệt thải = ${n(Q)} + ${n(P,5)} = ${n(qout,5)} kW`],
+       `Công suất nén = ${n(m,5)} × (${h2} − 410) = ${n(P,5)} kW`,
+       `Công suất thải nhiệt = ${n(Q)} + ${n(P,5)} = ${n(qout,5)} kW`],
       'Môi chất qua van tiết lưu đoạn nhiệt nên h₄ = h₃. Dàn bay hơi nhận nhiệt từ vùng lạnh. Dàn ngưng thải cả nhiệt đã nhận và phần năng lượng do máy nén cấp.'];
   });
   window.QRHeat=H;
@@ -2171,7 +2323,7 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
   all.K2=make('Hai màng, một dòng truyền','Kéo phần mol khí qua mức cân bằng. Trên đồ thị, y thuộc pha khí và x thuộc pha lỏng. Mặt phân pha ghép yᵢ với xᵢ theo yᵢ = 1,5xᵢ.',[
     ['Khí · y',.01,.11,.005,.08,x=>fix(x,3)],['Lỏng · x',.01,.06,.005,.02,x=>fix(x,3)]
   ],(y,x)=>{
-    const star=1.5*x,d=y-star,j=.024*d,yi=y-j/.060,xi=yi/1.5,h=a=>256-1600*a,eq=Math.abs(j)<1e-10;
+    const star=1.5*x,d=Math.abs(y-star)<1e-12?0:y-star,j=.024*d,yi=y-j/.060,xi=yi/1.5,h=a=>256-1600*a,eq=Math.abs(j)<1e-10;
     const pic=box(13,9,247,259,P,'none',10)+dim(box(260,9,247,259,B,'none',10),.075)+
       dim(box(146,52,114,204,O,'none',0)+box(260,52,114,204,T,'none',0),.12)+
       txt(131,34,'Pha khí',O)+txt(389,34,'Pha lỏng',T)+line(260,47,260,264,M,2)+
@@ -2230,7 +2382,7 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
       txt(490,113,'ΔY = 0,015',B,17,'end')+
       txt(240,258,'Đáy',M,17,'start')+txt(491,258,'Y = 0,081',O,17,'end')+
       txt(367,292,`ΔY = ${fix(db,3)}`,pinch?O:B,19);
-    return [pic,pinch?'Động lực đáy bằng 0':`Chiều cao đệm Z ≈ ${f(Z,2)} m`,
+    return [pic,pinch?'Động lực đáy bằng 0':`Chiều cao đệm Z ≈ ${f(Z,3)} m`,
       pinch?'Hai đường gặp nhau ở đáy. Theo mô hình này, không có chiều cao đệm hữu hạn nào đạt được đúng yêu cầu.':
       `Đỉnh ghép Y = 0,021 với X = 0,003. Đáy ghép Y = 0,081 với X = ${fix(x,4)}. Khoảng xanh ở mỗi đầu là Y − 2X. Động lực càng nhỏ, tháp càng cần nhiều đơn vị truyền khối.`,
       `Lₛ/Gₛ = (0,081 − 0,021)/(Xđ − 0,003) ≈ ${f(.06/(x-.003),3)}. Đường làm việc và đường cân bằng đều thẳng trên hệ X–Y. Hình vẽ dùng tọa độ tương đối theo khoảng biến thiên Y, không biểu diễn độ cao thực.<br>`+
@@ -2279,7 +2431,7 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
       stream(425,236,425,271,B,5)+txt(425,296,'D = 18,5',B,19)+
       txt(81,307,'Đỉnh tháp',M,16)+label(252,278,'Đơn vị kmol/h',M);
     return [pic,`Bình ngưng nhận ${f(v,2)} kmol/h hơi`,
-      `Hơi ngưng hết rồi mới chia nhánh. ${r>0?'Cứ mỗi mol sản phẩm lấy ra, có '+fix(r,1)+' mol được đưa trở lại tháp.':'Không có dòng hồi lưu ở giới hạn R = 0.'} Tải ngưng phải tính trên toàn dòng V.`,
+      `Hơi ngưng hết rồi mới chia nhánh. ${r>0?'Cứ mỗi mol sản phẩm lấy ra, có '+fix(r,1)+' mol được đưa trở lại tháp.':'Không có dòng hồi lưu ở giới hạn R = 0.'} Khi tính nhiệt ngưng tụ, dùng toàn bộ lưu lượng hơi V.`,
       `R = L/D nên L = ${fix(r,1)} × 18,5 = ${f(reflux)} kmol/h.<br>V = L + D = (R + 1)D = ${f(v)} kmol/h. Đây là cân bằng riêng ở đỉnh, chưa xét khả năng đạt độ tinh khiết của toàn tháp.`];
   });
 
@@ -2320,7 +2472,7 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
       txt(260,128,f(evap,1)+' kg bay hơi',B,17)+
       stream(175,191,344,191,O,5,1.35)+label(260,225,'Bảo toàn chất khô',M);
     return [pic,`Nước tách ra ≈ ${f(evap,2)} kg`,
-      `Cùng còn ${f(w,2)} kg nước, độ ẩm cơ sở ướt là ${u}% nhưng độ ẩm cơ sở khô là ${f(100*w/168,2)}%. Độ cao hai phần cam luôn bằng nhau.`,
+      `Với ${f(w,2)} kg nước còn lại, độ ẩm cơ sở ướt là ${u}% nhưng độ ẩm cơ sở khô là ${f(100*w/168,2)}%. Độ cao hai phần cam luôn bằng nhau.`,
       `Khối lượng chất khô = 280 × (1 − 0,40) = 168 kg. Khối lượng cuối = 168 / (1 − ${fix(u/100,2)}) ≈ ${f(m,3)} kg. Nước bay hơi bằng 280 − khối lượng cuối. Độ ẩm cơ sở khô dùng mẫu số 168 kg.`];
   });
   all.K9=make('Hạt đã mang sẵn bao nhiêu chất tan?','Mẻ nước 1 000 L cần giảm nồng độ từ 24 xuống 9 mg/L. Ở nồng độ cuối, tải cân bằng trên hạt là 0,060 g/g. Điều chỉnh tải ban đầu để thấy phần hạt còn có thể nhận thêm.',[
@@ -2446,7 +2598,7 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
   const model=models[c];if(!model)return;
   modal('model','Mô phỏng · '+c,`<div class="qr-modelnav"><select id="qr-simchoice" aria-label="Mô phỏng theo chương">${['N','K'].map(s=>`<optgroup label="${s==='N'?'QTSH 2 · Truyền nhiệt':'QTSH 3 · Truyền khối'}">${codes.filter(x=>x[0]===s).map(x=>`<option value="${x}" ${x===c?'selected':''}>${x} · ${esc(models[x].title)}</option>`).join('')}</optgroup>`).join('')}</select>
   <a class="qr-button" href="${desk?'':'index.html'}#${c}/doc-dang">Các dạng bài ${ico('right',16)}</a></div>
-  <div class="qr-model"></div><p class="qr-disclaimer">Mô phỏng dùng bộ số riêng của chương. Thay đổi ở đây không làm thay đổi đề bài đang đọc.</p>`);
+  <div class="qr-model"></div><p class="qr-disclaimer">Mô phỏng dùng bộ số riêng của chương. Chọn một điểm trên đồ thị hoặc kéo thanh trượt để thay đổi dữ kiện. Đề bài gốc được giữ nguyên.</p>`);
   model.mount($('.qr-model',inside));
  }
  function modelList(s){
@@ -2853,4 +3005,592 @@ html.qr-ui .qr-model .qrh-bar button{min-height:38px;font-size:14px}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installBookTools,{once:true});
   else installBookTools();
-})();</script></body></html>
+})();</script><script id="qtsh-v026">
+/* QTSH 2 & 3. Each graph samples the actual control grid at the user's other settings.
+   No reads or writes to the learner's saved answers. */
+(() => {
+  'use strict';
+  const n=(x,d=3)=>Number(x.toFixed(d)).toLocaleString('vi-VN',{maximumFractionDigits:d});
+  const near=(a,b)=>Math.abs(a-b)<1e-8;
+  const eq=(y,t)=>near(y,t), ge=(y,t)=>y>t||eq(y,t), le=(y,t)=>y<t||eq(y,t);
+  const counterDuty=([a,c],parallel)=>{
+    const m=Math.min(c,2.5),r=m/Math.max(c,2.5),u=.8*a/m,z=Math.exp(-u*(1-r));
+    return 45*m*(parallel?-Math.expm1(-u*(1+r))/(1+r):r===1?u/(1+u):(1-z)/(1-r*z));
+  };
+  const absorber=([x])=>{
+    const b=.081-2*x;
+    if(b<1e-9)return Infinity;
+    return near(b,.015)?2.2:.033*Math.log(b/.015)/(b-.015);
+  };
+  // Independent variable index, axis descriptions, response model, target, criterion,
+  // choose last instead of first feasible point, prompt, clue, physical interpretation.
+  const tests={
+    N1:[0,'Áo lấy nhiệt (kW)','Độ tăng nhiệt ΔT','°C',([p,t])=>(6.5-p)*t/10,0,eq,false,
+      'Chỉnh công suất áo để nhiệt độ dịch không đổi trong suốt thời gian khuấy.',
+      'Công khuấy cũng chuyển thành nhiệt. Cộng cả hai nguồn trước khi cân bằng.',
+      'Công suất ròng bằng 0 nên thay đổi thời gian cũng không làm dịch nóng lên.'],
+    N2:[0,'Chiều dày (mm)','Mật độ dòng nhiệt q','W/m²',([d])=>2000/d,25,eq,false,
+      'Tìm chiều dày để mỗi mét vuông vách truyền đúng 25 W.',
+      'Đổi mm sang m khi dùng q = kΔT/δ. Diện tích chỉ ảnh hưởng đến công suất tổng.',
+      'Với hai nhiệt độ mặt cố định, tăng chiều dày gấp đôi làm q giảm một nửa.'],
+    N3:[0,'h phía lạnh (W/(m²·K))','Tỷ phần nhiệt trở màng lạnh','%',([h,d])=>100/(1+h*(.01+d/500)),100/3,le,false,
+      'Chọn h phía lạnh nhỏ nhất để màng lạnh chiếm tối đa ⅓ tổng nhiệt trở.',
+      'So sánh 2/h với tổng nhiệt trở màng nóng và vách. Giữ nguyên chiều dày khi thử.',
+      'Khi tăng h, nhiệt trở màng lạnh giảm còn hai phần kia giữ nguyên.'],
+    N4:[1,'Bức xạ ròng (W)','Sai số khi bỏ qua bức xạ','%',([p,r])=>100*r/(p-r),10,le,true,
+      'Tìm công suất bức xạ lớn nhất để sai số tính h không vượt quá 10%.',
+      'Chia phần bức xạ cho công suất đối lưu thực, rồi nhân 100%.',
+      'Nếu dùng công suất điện thay cho phần đối lưu thì h bị đánh giá cao.'],
+    N5:[0,'Diện tích A (m²)','Công suất trao đổi','kW',counterDuty,30,ge,false,
+      'Tìm diện tích nhỏ nhất để truyền ít nhất 30 kW. Sau đó đổi chiều dòng và thử lại.',
+      'Theo dõi vị trí đường công suất vượt mốc. Kiểm tra thêm nấc diện tích ngay bên trái.',
+      'Ở cùng diện tích và cùng hai dòng vào, bố trí ngược chiều truyền được nhiều nhiệt hơn.'],
+    N6:[0,'Chất khô sản phẩm (%)','Phần dòng cấp bay hơi','%',([p])=>100*(1-15/p),200/3,eq,false,
+      'Điều chỉnh nồng độ sản phẩm để đúng ⅔ khối lượng dòng cấp bay hơi.',
+      'Nếu ⅔ bay hơi thì ⅓ còn lại phải chứa toàn bộ chất khô ban đầu.',
+      'Cân bằng chất khô cho P/F = 0,15/x. Tỷ phần bay hơi giữ nguyên khi chỉ thay đổi F.'],
+    N7:[0,'Nước bay hơi (kg)','Tinh thể khan','kg',([l,s])=>48-s*(80-l)/100,([,s])=>48-.8*s+2.5,ge,false,
+      'Tìm lượng nước bay hơi ít nhất để thu thêm 2,5 kg tinh thể so với khi không bốc hơi.',
+      'Ở cùng độ hòa tan cuối S, mỗi kg nước mất đi cho thêm S/100 kg tinh thể.',
+      'Mốc so sánh phụ thuộc độ hòa tan cuối. Đổi S sẽ làm cả đường và mốc dịch chuyển.'],
+    N8:[1,'h₂ (kJ/kg)','Hệ số làm lạnh COP','',([,h])=>160/(h-410),4,ge,true,
+      'Tìm h₂ lớn nhất để COP lạnh vẫn đạt ít nhất 4.',
+      'Dùng COP = (h₁ − h₄)/(h₂ − h₁). Lưu lượng môi chất triệt tiêu.',
+      'Khi các entanpi còn lại cố định, tăng h₂ làm tăng công riêng và giảm COP lạnh.'],
+    K1:[0,'C₂ (mol/m³)','Dòng khuếch tán Jₐ','mmol/(m²·s)',([c,l])=>12*(3.1-c)/l,0,eq,false,
+      'Đưa dòng khuếch tán ròng về 0 rồi giảm chiều dài ống để kiểm tra.',
+      'Chiều dài đổi độ dốc của đường C(z). Muốn triệt tiêu động lực, hãy so hai đầu.',
+      'Hai mặt cùng nồng độ nên gradient bằng 0, bất kể chiều dài ống trong mô hình này.'],
+    K2:[0,'Phần mol khí y','Dòng truyền Nₐ','mmol/(m²·s)',([y,x])=>24*(y-1.5*x),0,(y)=>y>1e-8,false,
+      'Chọn y nhỏ nhất trên thanh trượt để A đi từ khí vào lỏng.',
+      'Tính y* từ phần mol lỏng hiện tại. Ở đúng y* chưa có truyền khối ròng.',
+      'Hấp thu đòi hỏi y > 1,5x. Chọn nấc đầu tiên vượt giá trị cân bằng.'],
+    K3:[0,'Đường kính D (m)','Tải so với ngập','%',([d])=>300/(Math.PI*d*d),100,(y)=>y<100-1e-8,false,
+      'Tìm đường kính nhỏ nhất để vận tốc khí thấp hơn vận tốc ngập.',
+      'Chỉ cần xét ngưỡng ngập 100% ở lần thử này. Tiết diện tỷ lệ với D².',
+      'Đây là mốc tránh ngập. Thiết kế ở 75% vận tốc ngập cần đường kính lớn hơn.'],
+    K4:[0,'Tỷ số mol lỏng đáy Xđ','Chiều cao đệm Z','m',absorber,2.2,le,true,
+      'Với 2,2 m đệm, tìm Xđ lớn nhất vẫn đủ chiều cao để đạt yêu cầu.',
+      'Xđ tăng làm động lực đáy giảm. Khi hai động lực đầu bằng nhau, dùng ngay giá trị chung.',
+      'Tại giới hạn này, ΔY ở hai đầu đều là 0,015. NOG = 4 nên Z = 4 × 0,55 m.'],
+    K5:[0,'Thành phần cấp z','Dòng hơi V','kmol/h',([z])=>88*(z-.18)/.32,44,eq,false,
+      'Chọn thành phần dòng cấp để hai dòng hơi và lỏng có lưu lượng mol bằng nhau.',
+      'V/F = (z − x)/(y − x). Khi hai phần bằng nhau, z nằm giữa hai đầu mút.',
+      'Dòng hơi chiếm 50% số mol cấp, dù phần mol A trong hai pha khác nhau.'],
+    K6:[0,'Tỷ số hồi lưu R','Dòng hơi vào bình ngưng','kmol/h',([r])=>18.5*(1+r),74,le,true,
+      'Bình ngưng xử lý tối đa 74 kmol/h hơi. Tìm tỷ số hồi lưu lớn nhất khi giữ D cố định.',
+      'Bình nhận cả phần hồi lưu lẫn phần sản phẩm. Dùng V = (R + 1)D.',
+      'Trong 74 kmol/h ngưng tụ có 18,5 kmol/h sản phẩm và 55,5 kmol/h hồi lưu.'],
+    K7:[0,'Số lần chiết','Hiệu suất thu hồi','%',([k])=>100*(1-Math.pow(1+2/k,-k)),80,ge,false,
+      'Vẫn dùng tổng cộng 48 L dung môi. Tìm số lần chiết ít nhất để thu hồi 80% trở lên.',
+      'Sau mỗi lần, nhân tỷ phần còn lại với 72/(72 + 3 × 48/n).',
+      'Mỗi phần dung môi mới tiếp xúc với lượng chất tan còn lại. Hiệu quả tăng thêm giảm dần.'],
+    K8:[0,'Độ ẩm cuối, cơ sở ướt (%)','Lượng nước bay hơi','kg',([u])=>280-168/(1-u/100),84,ge,true,
+      'Tìm độ ẩm cuối cao nhất để tách được ít nhất 84 kg nước.',
+      'Sau khi tách 84 kg nước, còn 196 kg sản phẩm, trong đó vẫn có 168 kg chất khô.',
+      'Độ ẩm cuối dùng khối lượng sản phẩm cuối làm mẫu số. Chọn nấc nguyên bên dưới giới hạn.'],
+    K9:[0,'Tải ban đầu q₀ (g/g)','Khối lượng hạt khô','g',([q])=>q>=.06?Infinity:15/(.06-q),500,le,true,
+      'Có tối đa 500 g hạt khô. Chọn tải ban đầu lớn nhất vẫn đạt được nồng độ đích.',
+      'Mỗi gam hạt phải giữ thêm ít nhất 15/500 g chất tan. Lấy tải cân bằng trừ phần đó.',
+      'Tải sẵn càng lớn thì sức chứa còn lại càng ít. Ở giới hạn này, mỗi gam nhận thêm 0,030 g.']
+  };
+  const all={...window.QRHeat,...window.QRMass};
+  for (const [code,m] of Object.entries(all)){
+    if(!tests[code])continue;
+    const mount=m.mount;
+    m.mount=function(host){mount.call(this,host);attach(code,host)};
+  }
+
+  function attach(code,host){
+    const root=host.querySelector('.qr-heat,.qr-mass');
+    const $=s=>root.querySelector(s);
+    const [index,xname,yname,unit,fn,target,meets,last,ask,hint,why]=tests[code];
+    const sliders=[...root.querySelectorAll('input[type=range]')],slider=sliders[index];
+    const minimum=+slider.min,maximum=+slider.max,step=+slider.step,N=Math.round((maximum-minimum)/step);
+    const values=Array.from({length:N+1},(_,i)=>+(minimum+step*i).toFixed(7));
+    const at=()=>Math.max(0,Math.min(N,Math.round((+slider.value-minimum)/step)));
+    const unitText=unit?' '+unit:'',yx=y=>Number.isFinite(y)?n(y,['N5','K5','K6','K7','K8','K9'].includes(code)?2:3)+unitText:'Không hữu hạn';
+    root.classList.add('vlab');
+    root.dataset.labCode=code;
+    root.insertAdjacentHTML('beforeend',
+      '<div class="vl-left"></div><div class="vl-right">'+
+      '<section class="vl-study" aria-label="Đồ thị và bài thực hành">'+
+      '<div class="vl-heading"><span>'+yname+'</span><b class="vl-result"></b></div>'+
+      '<div class="vl-graph"><svg class="vl-chart" viewBox="0 0 450 146" role="img"></svg></div>'+
+      '<div class="vl-line"><button data-lab="run" type="button" aria-pressed="false"></button>'+
+      '<span class="vl-mark"></span></div>'+
+      '<div class="vl-task"><p>'+ask+'</p><div class="vl-actions">'+
+      '<button data-lab="check" type="button">Kiểm tra</button>'+
+      '<button data-lab="hint" aria-expanded="false" type="button">Gợi ý</button>'+
+      '<small>Theo nấc thanh trượt</small></div>'+
+      '<div class="vl-help" hidden>'+hint+'</div><div class="vl-report" role="status" hidden></div>'+
+      '</div></section></div>');
+    const left=$('.vl-left'),right=$('.vl-right');
+    for(const el of root.querySelectorAll('.qrh-panel,.qrm-scene,.qrm-tools,.qrh-controls,.qrm-controls,.qrh-desc,.qrm-intro')){
+      if(!el.classList.contains('qrm-intro'))left.append(el);
+    }
+    if($('.qrm-intro'))left.append($('.qrm-intro'));
+    for(const el of root.querySelectorAll('.qrh-math,.qrm-result,.qrm-proof'))right.append(el);
+    const run=$('[data-lab=run]'),help=$('.vl-help'),report=$('.vl-report'),graph=$('.vl-chart');
+    const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('qr-still');
+    const reduced=()=>quiet||root.hasAttribute('data-still')||root.dataset.play==='0';
+    const px=i=>60+364*i/N;
+    let timer=0,animating=false,signature='',ys,goal,solution;
+    const refreshRun=()=>{
+      run.textContent=animating?'Dừng quét':reduced()?'Tăng một nấc':'Quét từ đầu';
+      run.setAttribute('aria-pressed',String(animating));
+      run.title=animating?'Dừng ở giá trị hiện tại':reduced()?'Tăng một nấc, trở về đầu khi đã ở mức tối đa':'Tự thay đổi '+xname+' từ nhỏ đến lớn';
+    };
+    const stop=()=>{
+      if(timer) clearTimeout(timer);
+      timer=0;animating=false;refreshRun();
+      $('.qrh-math,.qrm-result').setAttribute('aria-live','polite');
+    };
+    const change=i=>{
+      if(i===at())return;
+      slider.value=values[i];
+      slider.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    function update(){
+      const i=at(),input=sliders.map(el=>+el.value),flow=$('[data-qh-val="1"]')?.getAttribute('aria-pressed')==='true';
+      const hash=input.map((x,j)=>j===index?'':x).join(',')+flow;
+      if(signature!==hash){
+        signature=hash;
+        ys=values.map(v=>{const a=input.slice();a[index]=v;return fn(a,flow)});
+        goal=typeof target==='function'?target(input):target;
+        solution=last?ys.findLastIndex(y=>meets(y,goal)):ys.findIndex(y=>meets(y,goal));
+        const finite=ys.filter(Number.isFinite),low=Math.min(...finite,goal),high=Math.max(...finite,goal);
+        const py=y=>code==='K9'?112-96*Math.log(y/low)/Math.log(high/low):112-96*(y-low)/(high-low);
+        const text=(x,y,s,cls='',anchor='middle')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+s+'</text>';
+        const rule=(y,css)=>'<path d="M60 '+py(y)+'H424" class="'+css+'"/>';
+        const points=finite.map((y,j)=>px(j)+','+py(y)).join(' ');
+        const discrete=code==='K7',limit=finite.length!==ys.length;
+        const labels=discrete?values.map((x,j)=>text(px(j),134,x+' lần')).join(''):text(60,134,n(minimum,4))+text(424,134,n(maximum,4))+text(242,134,xname);
+        graph.innerHTML='<title>'+yname+' theo '+xname+'. Chọn một vị trí trên đồ thị hoặc dùng thanh trượt.</title>'+
+          rule(high,'vl-grid')+rule(code==='K9'?Math.sqrt(high*low):(high+low)/2,'vl-grid')+rule(low,'vl-grid')+
+          (code==='K9'?text(60,8,'Thang logarit','','start'):'')+
+          text(51,20,n(high,2),'','end')+text(51,116,n(low,2),'','end')+labels+
+          (discrete?finite.map((y,j)=>'<path class="vl-stem" d="M'+px(j)+' 112V'+py(y)+'"/>').join(''):
+          '<polygon points="60,112 '+points+' '+px(finite.length-1)+',112" class="vl-fill"/>'+
+          '<polyline points="'+points+'" class="vl-curve"/>')+
+          (limit?'<path class="vl-limit" d="M424 112V4m-5 5 5-5 5 5"/>'+text(396,15,'∞','vl-infty'):'')+
+          rule(goal,'vl-threshold')+
+          (discrete?finite.map((y,j)=>'<circle cx="'+px(j)+'" cy="'+py(y)+'" r="4" class="vl-dot"/>').join(''):'')+
+          '<path class="vl-trace" /><circle r="5" class="vl-point" />';
+        $('.vl-mark').textContent='Mốc '+yx(goal);
+        graph._y=py;
+      }
+      const x=px(i),y=ys[i],cy=Number.isFinite(y)?graph._y(y):5;
+      $('.vl-point').setAttribute('cx',x);
+      $('.vl-point').setAttribute('cy',cy);
+      $('.vl-trace').setAttribute('d','M'+x+' 112V'+cy);
+      $('.vl-result').textContent=yx(y);
+      graph.setAttribute('aria-label',xname+' = '+n(values[i],4)+'. '+yname+' = '+yx(y)+'. Mốc '+yx(goal)+'.');
+      report.hidden=true;
+    }
+    root.addEventListener('input',e=>{
+      if(!sliders.includes(e.target))return;
+      if(!sweeping&&animating)stop();
+      update();
+    });
+    let sweeping=false;
+    function sweep(){
+      if(animating){stop();return}
+      if(reduced()){change((at()+1)%(N+1));return}
+      animating=true;refreshRun();
+      $('.qrh-math,.qrm-result').setAttribute('aria-live','off');
+      let tick=0;
+      const advance=()=>{
+        if(!root.isConnected||host.closest('dialog:not([open])')||document.hidden||reduced()){stop();return}
+        sweeping=true;change(tick++);sweeping=false;
+        if(tick>N){stop();return}
+        timer=setTimeout(advance,Math.max(7000/N,70));
+      };
+      advance();
+    }
+    root.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b===run){sweep();return}
+      stop();
+      if(b.matches('[data-qh=reset],.qrm-reset,[data-qh-set]'))update();
+      if(b.dataset.lab==='hint'){
+        help.hidden=!help.hidden;
+        b.setAttribute('aria-expanded',String(!help.hidden));
+        b.textContent=help.hidden?'Gợi ý':'Ẩn gợi ý';
+      }
+      if(b.dataset.lab==='check'){
+        const i=at(),ok=solution===i,feasible=meets(ys[i],goal);
+        report.dataset.ok=String(ok);
+        report.textContent=ok?'Đúng. '+why:
+          (feasible?'Đã thỏa điều kiện nhưng chưa sát giới hạn. ':!Number.isFinite(ys[i])?'Ở điểm này không có giá trị hữu hạn. ':'Chưa đạt mốc. ')+
+          'Hãy '+(i>solution?'giảm':'tăng')+' '+xname+' rồi kiểm tra lại.';
+        report.hidden=false;
+      }
+    });
+    const move=e=>{
+      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(graph.getScreenCTM().inverse());
+      change(Math.max(0,Math.min(N,Math.round((p.x-60)*N/364))));
+    };
+    graph.addEventListener('pointerdown',e=>{
+      if(e.button!==0)return;
+      stop();graph.setPointerCapture(e.pointerId);move(e);
+    });
+    graph.addEventListener('pointermove',e=>{if(graph.hasPointerCapture(e.pointerId))move(e)});
+    update();refreshRun();
+  }
+})();
+
+;
+/* v026 — independent study tools, only mounted on the handbooks and supplementary sheets. */
+(() => {
+'use strict';
+const D=document, $=(q,p=D)=>p.querySelector(q), all=(q,p=D)=>[...p.querySelectorAll(q)];
+const make=(tag,cls,label)=>{
+  const el=D.createElement(tag); if(cls)el.className=cls; if(label!=null)el.textContent=label; return el;
+};
+function btn(label,fn,cls=''){
+  const el=make('button','qb26-btn web-only '+cls,label);el.type='button';
+  if(fn)el.addEventListener('click',fn);return el;
+}
+const option=(label,key)=>new Option(label,key);
+function frame(name,heading){
+  const outer=make('dialog','qb26-frame qb26-'+name+' web-only');
+  outer.setAttribute('aria-labelledby','qb26-title');
+  const header=make('div','qb26-toolbar'), title=make('h2','',heading);
+  title.id='qb26-title'; header.append(title,btn('Đóng',()=>outer.close()));
+  const body=make('div','qb26-body');outer.append(header,body);D.body.append(outer);
+  outer.addEventListener('click',e=>{
+    if(e.target!==outer)return;
+    const r=outer.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)outer.close();
+  });
+  addEventListener('hashchange',()=>{if(outer.open)outer.close()});
+  return {outer,header,body,title};
+}
+// Only clone the on-screen source selected by the learner. Diagrams have local SVG references.
+function copy(source){
+  const el=source.cloneNode(true);
+  all('button,.qr-add,.web-only,.print-only,script,[data-review-item],.qnum',el).forEach(n=>n.remove());
+  all('a',el).forEach(a=>a.replaceWith(...a.childNodes));
+  const before=new Map();
+  for(const n of [el,...all('[id]',el)]){
+    if(!n.id)continue;
+    if(n.closest('svg')){before.set(n.id,'qb26-'+n.id);n.id='qb26-'+n.id}
+    else n.removeAttribute('id');
+  }
+  for(const n of [el,...all('*',el)]){
+    for(const a of [...n.attributes]){
+      if(/^(data-|on|tabindex|aria-labelledby|aria-describedby)/.test(a.name)){n.removeAttribute(a.name);continue}
+      if(before.size&&a.value.includes('#')){const val=a.value.replace(/#([\w.-]+)/g,(s,k)=>before.has(k)?'#'+before.get(k):s);if(val!==a.value)n.setAttribute(a.name,val)}
+    }
+  }
+  return el;
+}
+function workbench(){
+  const list=all('main section.study-exercise[id]');
+  if(!list.length)return;
+  const {outer,body,title}=frame('write','Tự giải');
+  const chapter=make('select'),jump=make('select');
+  chapter.setAttribute('aria-label','Chọn chương');jump.setAttribute('aria-label','Chọn bài tự luận');
+  const catalog=new Map(), byID=new Map(),marks=new Map(),names=[];
+  const prefix='qtsh:draft:26:',scratch=new Map();
+  const key=id=>prefix+id;
+  function load(id){if(scratch.has(id))return scratch.get(id);try{return localStorage.getItem(key(id))||''}catch{return ''}}
+  function flagged(item){
+    const mark=marks.get(item.id);
+    return mark?mark.checked:load('review:'+item.id)==='1';
+  }
+  function displayName(i){
+    const item=list[i];
+    const status=[flagged(item)&&'Làm lại',load(item.id).trim()&&'Nháp'].filter(Boolean);
+    return (status.length?'['+status.join(' · ')+'] ':'')+names[i];
+  }
+  function refreshNames(id){
+    if(!outer.open)return;
+    const i=byID.get(id), entry=jump.querySelector('option[value="'+i+'"]');
+    if(entry){const value=displayName(i);if(entry.text!==value)entry.text=value}
+  }
+  const move=(idx)=>{if(idx>=0&&idx<list.length)show(idx)};
+  const prev=btn('‹ Bài trước',()=>move(pos-1));
+  const next=btn('Bài sau ›',()=>move(pos+1));
+  let pos=0;
+  function start(i){
+    jump.replaceChildren();show(i);outer.showModal();$('.qb26-pad',body).focus({preventScroll:true});
+  }
+  list.forEach((item,i)=>{
+    const c=item.id.match(/^([NK]\d+)-/)?.[1]||'Ôn liên chương';
+    if(!catalog.has(c))catalog.set(c,[]);
+    catalog.get(c).push(i);byID.set(item.id,i);
+    marks.set(item.id,$('[data-review-item]',item));
+    names.push($(':scope > h3,:scope > h4',item)?.textContent.replace(/\s+/g,' ').trim()||item.id);
+    const context=$(':scope > .study-context',item);
+    const open=btn('Tự giải',null,'qb26-launch');open.dataset.qb26=item.id;
+    open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label','Tự giải '+item.id);
+    const reader=$(':scope > .reader-launch',context);
+    if(reader)reader.after(open);else context.prepend(open);
+  });
+  for(const [c,indices] of catalog){
+    chapter.add(option(c+' · '+indices.length+' bài',c));
+    D.getElementById(c)?.querySelector('.chapter-read-actions')?.append(btn('Tự giải theo thứ tự',()=>start(indices[0]),'qb26-launch'));
+  }
+  D.addEventListener('click',e=>{const b=e.target.closest('button[data-qb26]');if(b)start(byID.get(b.dataset.qb26))});
+  chapter.onchange=()=>move(catalog.get(chapter.value)[0]);
+  jump.onchange=()=>move(+jump.value);
+  const nav=make('div','qb26-selectors');nav.append(chapter,jump);
+  title.after(nav);
+  function show(i){
+    pos=i;
+    const item=list[i],id=item.id,c=id.match(/^([NK]\d+)-/)?.[1]||'Ôn liên chương';
+    const indices=catalog.get(c);
+    if(c!==chapter.value || !jump.options.length){
+      chapter.value=c;jump.replaceChildren();
+      for(const j of indices)jump.add(option(displayName(j),j));
+    }
+    jump.value=String(i);prev.disabled=i===0;next.disabled=i===list.length-1;
+    const matched=$('.ph-links a[href*="-doc-dang"]',item)?.hash.match(/^#([NK]\d+)-doc-dang(?:-(\d+))?$/);
+    const left=make('div','qb26-problem'), right=make('div','qb26-work');
+    left.tabIndex=0;right.tabIndex=0;
+    const ordinal=make('span','qb26-eyebrow',id+'   ·   Bài '+(indices.indexOf(i)+1)+' / '+indices.length);
+    const prompt=make('div','qb26-stem');
+    const source=$('.study-prompt',item);
+    for(const child of source.children)if(!child.matches('details,.print-only,.web-only,.ph-item,.datum-map'))prompt.append(copy(child));
+    left.append(ordinal,prompt);
+    const state=make('small','qb26-saved');
+    const pad=make('textarea','qb26-pad');pad.id='qb26-pad';
+    pad.maxLength=6000;pad.spellcheck=false;
+    pad.placeholder='Chọn cơ sở tính, viết cân bằng và thế số.\nGhi kết quả kèm đơn vị và cách kiểm tra.';
+    pad.value=load(id);
+    state.textContent=pad.value?'Đã mở bản nháp của bài này.':'Bản nháp lưu trong trình duyệt này.';
+    pad.oninput=()=>{
+      const hadDraft=!!load(id).trim();scratch.set(id,pad.value);
+      if(hadDraft!==!!pad.value.trim())refreshNames(id);
+      try{
+        if(pad.value)localStorage.setItem(key(id),pad.value);else localStorage.removeItem(key(id));
+        state.textContent=pad.value?'Đã lưu nháp cho '+id+'.':'Đã xóa nội dung nháp.';
+      }catch{state.textContent='Trình duyệt chặn lưu. Bản nháp chỉ giữ đến khi tải lại trang.'}
+    };
+    const lab=make('label','qb26-eyebrow','Bài làm của bạn');lab.htmlFor=pad.id;
+    right.append(lab,pad,state);
+    const hand=make('div','qb26-hand');
+    const compare=make('div','qb26-compare');compare.hidden=true;
+    function section(name,selectors){
+      const nodes=all(selectors,item);if(!nodes.length)return;
+      const b=btn(name,()=>{
+        const chosen=b.getAttribute('aria-pressed')==='true';
+        for(const n of hand.children)n.setAttribute('aria-pressed',String(n===b&&!chosen));
+        compare.hidden=chosen;
+        compare.replaceChildren();
+        if(chosen)return;
+        compare.append(make('h3','',name));
+        for(const node of nodes)compare.append(copy(node));
+        if(outer.isConnected&&compare.offsetTop>right.scrollTop+right.clientHeight-110)right.scrollTop+=125;
+      });
+      b.setAttribute('aria-pressed','false');hand.append(b);
+    }
+    section('Xem gợi ý','.study-context > .hint > p, .study-prompt > .ph-item > .ph-body > p:first-child');
+    section('Đối chiếu lời giải',':scope > .worked-answer > .approach,:scope > .worked-answer > .essay-steps');
+    right.append(hand,compare);
+    const footer=make('div','qb26-foot'), actions=make('div','qb26-hand');
+    const mark=marks.get(id);
+    const flag=btn('',()=>{
+      if(mark)mark.click();
+      else{
+        const k='review:'+id,value=flagged(item)?'':'1';scratch.set(k,value);
+        try{if(value)localStorage.setItem(key(k),value);else localStorage.removeItem(key(k))}
+        catch{state.textContent='Dấu ôn lại chỉ giữ đến khi tải lại trang.'}
+      }
+      sync();refreshNames(id);
+    });
+    function sync(){
+      const checked=flagged(item);
+      flag.setAttribute('aria-pressed',String(checked));flag.textContent=checked?'Đã đánh dấu làm lại':'Đánh dấu làm lại';
+    }
+    if(!mark)flag.title='Bài mẫu được đánh dấu trong danh sách Tự giải của chương.';
+    sync();actions.append(flag);
+    if(matched){
+      const extra=make('a','qb26-btn',matched[2]?'Đổi dữ kiện · Dạng '+matched[2]:'Luyện chương '+matched[1]);
+      extra.href=matched[2]?'index.html#'+matched[1]+'/doc-dang/'+matched[2]+'/tu-luyen':'index.html#luyen/'+matched[1];
+      actions.append(extra);
+    }
+    const back=btn('Mở trong sổ',()=>{
+      outer.close();
+      for(let n=item.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
+      if(location.hash!=='#'+id)location.hash=id;
+      item.scrollIntoView({block:'start'});
+    });
+    actions.append(back);footer.append(prev,actions,next);
+    body.replaceChildren(left,right,footer);
+    if(outer.open)pad.focus({preventScroll:true});
+  }
+  outer.addEventListener('close',()=>body.replaceChildren());
+}
+
+function oral(){
+  const cards=all('.reader article.question');if(!cards.length)return;
+  const {outer,body,title}=frame('speak','Vấn đáp thử');
+  const run=make('div','qb26-oral-run web-only');
+  const scope=make('select');scope.setAttribute('aria-label','Chọn nhóm câu hỏi');
+  scope.add(option('Tất cả 24 câu','all'));scope.add(option('Câu chưa tự trả lời','due'));scope.add(option('Phần đang đọc','here'));
+  const limit=make('select');limit.setAttribute('aria-label','Thời gian nói mỗi lượt');
+  [60,30,90,0].forEach(s=>limit.add(option(s?s+' giây mỗi lượt':'Không bấm giờ',s)));
+  const mix=make('input');mix.type='checkbox';mix.checked=true;
+  const order=make('label','');order.append(mix,' Trộn câu');
+  const launch=btn('Bắt đầu vấn đáp',begin,'qb26-solid');
+  run.append(scope,limit,order,launch);
+  $('.reader .instruction').after(run);
+  let timer=0,queue=[],index=0,ok=0,repeat=[],phase=0;
+  function stop(){clearInterval(timer);timer=0}
+  const check=c=>$('.grade input',c);
+  function config(){
+    if(scope.value==='here')return cards.filter(c=>!c.closest('.chapter').hidden);
+    if(scope.value==='due')return cards.filter(c=>!check(c).checked);
+    return cards.slice();
+  }
+  function update(){
+    const n=config().length;
+    launch.disabled=!n;launch.textContent=n?'Vấn đáp thử · '+n+' câu':'Đã trả lời hết';
+  }
+  run.onchange=update;D.addEventListener('change',e=>{if(e.target.matches('.grade input'))update()});
+  addEventListener('hashchange',update);update();
+  function begin(){
+    queue=config();if(!queue.length)return;
+    if(mix.checked)for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+    index=ok=phase=0;repeat=[];
+    outer.showModal();show();
+  }
+  function show(){
+    stop();body.replaceChildren();body.scrollTop=0;
+    if(index===queue.length){
+      title.textContent='Kết quả vấn đáp';
+      body.append(make('h3','',ok+' / '+queue.length+' câu đã tự giải thích được cả hai ý.'));
+      if(repeat.length){
+        const retry=btn('Luyện lại '+repeat.length+' câu',()=>{queue=repeat.slice();repeat=[];index=ok=phase=0;show()},'qb26-solid');
+        body.append(retry);retry.focus({preventScroll:true});
+      }else body.append(make('p','','Bạn đã hoàn thành lượt này.'));
+      return;
+    }
+    title.textContent='Vấn đáp thử · '+(index+1)+' / '+queue.length;
+    const c=queue[index],meta=make('div','qb26-speakmeta');
+    meta.append(make('span','qb26-eyebrow',phase?'Câu hỏi tiếp':'Câu hỏi chính'));
+    const prompt=copy($(phase?'.follow':'h3',c));
+    prompt.className='qb26-say';
+    const key=copy($(phase?'.follow-answer > .answer':'.model > .answer',c));
+    key.className='qb26-key';key.hidden=true;
+    const explanation=$('.question-link',key);if(explanation)explanation.remove();
+    const buttons=make('div','qb26-hand');
+    const clock=make('output','qb26-clock'),bar=make('progress');
+    const duration=+limit.value;
+    bar.max=duration||1;bar.value=bar.max;bar.setAttribute('aria-label','Thời gian còn lại');
+    if(duration){
+      meta.append(clock);
+      let finish=Date.now()+duration*1000;
+      const draw=()=>{
+        const t=Math.max(0,(finish-Date.now())/1000);
+        clock.textContent=t>0?Math.ceil(t)+' giây':'Hết giờ';
+        bar.value=t;if(t===0)stop();
+      };
+      timer=setInterval(draw,125);draw();
+    }else bar.hidden=true;
+    function grade(good){
+      const input=check(c);
+      if(input.checked!==good)input.click();
+      if(good)ok++;else repeat.push(c);
+      index++;phase=0;show();
+    }
+    const reveal=btn('Đối chiếu câu trả lời',()=>{
+      stop();key.hidden=false;buttons.replaceChildren();
+      if(phase)buttons.append(btn('Cần luyện lại',()=>grade(false)),btn('Đã trả lời được cả hai ý',()=>grade(true),'qb26-solid'));
+      else buttons.append(btn('Xem câu hỏi tiếp',()=>{phase=1;show()},'qb26-solid'));
+      buttons.firstChild.focus({preventScroll:true});
+    },'qb26-solid');
+    buttons.append(reveal);
+    body.append(meta,bar,prompt,key,buttons);reveal.focus({preventScroll:true});
+  }
+  outer.onclose=()=>{stop();body.replaceChildren()};
+}
+
+
+function lookup(){
+  const f=n=>{
+    if(!Number.isFinite(n))throw Error('Kết quả vượt phạm vi tính. Kiểm tra bậc độ lớn.');
+    if(n!==0&&(Math.abs(n)<1e-5||Math.abs(n)>=1e9))return n.toExponential(5).replace('.',',');
+    return Number(n.toPrecision(7)).toLocaleString('vi-VN',{maximumSignificantDigits:7,useGrouping:false});
+  };
+  const must=(ok,reason)=>{if(!ok)throw Error(reason)};
+  const pos=(...ns)=>must(ns.every(n=>n>0),'Các giá trị này phải lớn hơn 0.');
+  const tasks=[
+    ['Đổi nhiệt độ và độ chênh',[['Nhiệt độ (°C)',25],['Độ thay đổi (°C)',10]],(t,d)=>{
+      must(Math.min(t,t+d)>=-273.15,'Nhiệt độ đầu và cuối phải từ −273,15 °C trở lên.');
+      return [f(t+273.15)+' K  =  '+f(t*1.8+32)+' °F','ΔT = '+f(d)+' K = '+f(d*1.8)+' °F. Nhiệt độ cuối là '+f(t+d+273.15)+' K.'];
+    }],
+    ['Quy đổi áp suất dư',[['Áp suất dư (kPa)',-20],['Khí quyển (kPa)',101.325]],(g,p)=>{
+      must(p>0,'Áp suất khí quyển phải lớn hơn 0.');must(p+g>=0,'Áp suất tuyệt đối không được âm.');
+      return [f(p+g)+' kPa  =  '+f((p+g)/100)+' bar','p tuyệt đối = '+f(p)+' + ('+f(g)+') kPa. Nếu đồng hồ báo chân không, nhập số chỉ với dấu âm.'];
+    }],
+    ['Từ khối lượng sang kmol',[['Khối lượng (kg)',9],['M (kg/kmol)',18.015]],(m,M)=>{
+      must(M>0,'Khối lượng mol phải lớn hơn 0.');must(m>=0,'Khối lượng phải từ 0 trở lên.');
+      return [f(m/M)+' kmol  =  '+f(1000*m/M)+' mol','n = '+f(m)+' / '+f(M)+'. Số hạt tương ứng xấp xỉ '+f(m/M*6.02214076e26)+'.'];
+    }],
+    ['Tính thể tích khí lý tưởng',[['Số mol',1],['Áp suất tuyệt đối (kPa)',101.325],['Nhiệt độ (°C)',25]],(n,p,t)=>{
+      must(t>-273.15,'Dùng nhiệt độ tuyệt đối lớn hơn 0 K.');must(p>0&&n>0,'Số mol và áp suất tuyệt đối phải lớn hơn 0.');
+      return [f(n*8.314462618*(t+273.15)/p)+' L','V = nRT/p. T = '+f(t+273.15)+' K, R ≈ 8,31446 kPa·L/(mol·K).'];
+    }],
+    ['Tính công suất nhiệt',[['Lưu lượng (kg/h)',360],['cₚ (kJ/(kg·K))',4.18],['ΔT (K) · ra trừ vào',10]],(m,cp,d)=>{
+      must(m>0&&cp>0,'Lưu lượng và nhiệt dung riêng phải lớn hơn 0.');
+      return [f(m/3600*cp*d)+' kW','ṁ = '+f(m/3600)+' kg/s. Dùng ṁcₚΔT khi dòng giữ nguyên pha, cₚ xem như không đổi. Giá trị âm ứng với dòng nhả nhiệt.'];
+    }],
+    ['Đổi cơ sở độ ẩm',[['Ẩm cơ sở ướt (%)',20],['Vật liệu ướt (kg)',100]],(w,m)=>{
+      must(w>=0&&w<100,'Độ ẩm cơ sở ướt phải từ 0 đến dưới 100%.');pos(m);
+      return [f(w/(100-w))+' kg nước/kg chất khô','X = w/(1 − w) với w = '+f(w/100)+'. Có '+f(m*w/100)+' kg nước và '+f(m*(100-w)/100)+' kg chất khô.'];
+    }],
+    ['So sánh hai diện tích ống',[['Đường kính D (mm)',30],['Chiều dài L (m)',2]],(d,l)=>{
+      pos(d,l);const D=d/1000;
+      return ['πD²/4 = '+f(Math.PI*D**2/4)+' m²','Mặt bên πDL = '+f(Math.PI*D*l)+' m². Trên cùng đường kính, mặt bên gấp '+f(4*l/D)+' lần tiết diện dòng.'];
+    }],
+    ['Nội suy tuyến tính',[['x₁',20],['y₁',83.91],['x₂',25],['y₂',104.83],['x cần tra',22]],(a,b,c,d,x)=>{
+      must(a!==c,'Hai giá trị x của bảng phải khác nhau.');
+      const k=(x-a)/(c-a);must(k>=0&&k<=1,'Chọn cặp dòng kẹp x cần tra. Không ngoại suy ngoài đoạn.');
+      return ['y ≈ '+f(b+k*(d-b)),'Đi '+f(k*100)+'% từ dòng 1 đến dòng 2. y = '+f(b)+' + '+f(k)+' × ('+f(d)+' − '+f(b)+'). Chỉ dùng hai dòng cùng pha, cùng điều kiện.',k];
+    }]
+  ];
+  all('.ref-grid > .ref-card').forEach((card,i)=>{
+    if(!tasks[i])return;
+    const [name,values,fn]=tasks[i];
+    const section=make('details','qb26-calc web-only'),heading=make('summary','',name);
+    const fields=make('div','qb26-fields'),out=make('output','qb26-out');
+    out.setAttribute('aria-live','polite');
+    const inputs=values.map(([label,val])=>{
+      const l=make('label','',label),inp=make('input');
+      inp.type='text';inp.inputMode='decimal';inp.maxLength=30;inp.value=f(val);
+      inp.spellcheck=false;l.append(inp);fields.append(l);return inp;
+    });
+    const reset=btn('Số liệu mẫu',()=>{inputs.forEach((el,i)=>el.value=f(values[i][1]));render()});
+    const ruler=make('div','qb26-ruler');ruler.setAttribute('aria-hidden','true');
+    ruler.hidden=true;
+    function render(){
+      ruler.hidden=true;out.classList.remove('qb26-error');
+      try{
+        const numbers=inputs.map(el=>{
+          const raw=el.value.trim().replace('−','-').replace(',','.');
+          must(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) && Number.isFinite(+raw),'Điền đủ các ô bằng số, dùng dấu phẩy hoặc dấu chấm thập phân.');
+          return +raw;
+        });
+        const [answer,detail,k]=fn(...numbers);
+        out.replaceChildren(make('strong','',answer),make('span','',detail));
+        if(k!==undefined){ruler.hidden=false;ruler.style.setProperty('--qb26-at',k*100+'%')}
+      }catch(err){out.classList.add('qb26-error');out.textContent=err.message}
+    }
+    fields.addEventListener('input',render);section.append(heading,fields,ruler,out,reset);card.append(section);render();
+  });
+}
+function install(){
+  const root=D.documentElement.classList;
+  if(root.contains('qr-book'))workbench();
+  if(root.contains('qr-lookup'))lookup();
+  if(root.contains('qr-oral'))oral();
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
+
+</script>
+</body></html>
