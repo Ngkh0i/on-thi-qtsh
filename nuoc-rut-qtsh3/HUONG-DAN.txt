@@ -1,0 +1,30 @@
+QTSH 3  ·  NƯỚC RÚT  ·  v003
+
+Mở trang https://ngkh0i.github.io/on-thi-qtsh/nuoc-rut-qtsh3/ để luyện bài. Tiến độ lưu trong trình duyệt trên thiết bị này. Lượt tại web và tệp ngoại tuyến được lưu riêng.
+
+HỌC THEO CHƯƠNG
+Chọn chương trong mục Học theo chương. Mỗi chương có ba mục. Đọc ví dụ bên trái, đoán kết quả rồi kéo đồ thị bên phải. Bấm Về số ban đầu để trở lại dữ kiện của bài. Sơ đồ động phía dưới dùng bộ số riêng của bài tự luận liên quan. Câu tự kiểm cuối mục phản hồi ngay, không cộng vào điểm đề. Trong bản chữa, bấm Đọc thêm để xem kiến thức và đóng lại để làm tiếp.
+Số chương theo đề cương CH2093. Chương 5 là Chưng cất, mở slide tiếng Việt số 6. Chương 6 là Hấp thu, mở slide tiếng Việt số 5. Tập 05 có mục lục tra chéo ở trang 1.
+
+BUỔI ĐẦU
+01   Đổi phần khối lượng sang phần mol. Viết mẫu số trước rồi mới bấm máy.
+07   Theo dõi chất A khi y giảm về 0,030 rồi xuống 0,025. Tự đoán chiều trước khi kéo.
+10   Dùng kết quả về động lực để giải thích vì sao không chọn đúng lượng dung môi tối thiểu.
+Thử năm câu ở cuối mỗi bài nếu còn thời gian. Được xem ngay phép tính. Khi kẹt, mở trang tra ngay dưới sơ đồ. Nét đứt khoanh vùng đang xét ở dữ kiện mẫu. Khi đổi thanh trượt, kết quả thử tách riêng với lời giải gốc.
+
+IN A4
+Nếu in lần đầu, chọn QTSH3-Tra-tong-80-trang.pdf. Bản gộp đã có 01, 00, 04, 06. Nếu đã in 01, 00 và 04 thì in thêm riêng 06, 18 trang. Trang 79–80 bản gộp để tra theo bài và tình huống. Tập 05 đọc thêm ở nhà.
+In hai mặt lật cạnh dài. Giữ riêng các tệp để số trang trùng với trang tra trên web.
+00   Tra nhanh, 4 trang. Hai tờ ở ngoài cùng.
+01   Sổ tra, 56 trang. P1–P8 ở trang 49–56. Gắn dấu tại tr. 06, 12, 15, 21, 25, 32, 36 và 42.
+04   Qua vách, điều kiện biên, bể khuấy. Hai trang bổ sung, một tờ kẹp ở trang 09.
+06   Phần bổ sung gồm 18 trang. Tổng cộng 40 tờ A4 cho bản gộp.
+05   Học theo chương, 28 trang, 14 tờ. Các tập 00–04 giữ nguyên. Chọn cặp đề và lời giải cùng số. Tránh ghép đề đã in từ bản cũ với lời giải mới.
+02   Đề tự luận, 10 trang. 03 là lời giải, 40 trang. In cả hai cần thêm 25 tờ A4.
+Trong Trac-nghiem, chọn De-xx trước. Giai-xx có khóa, lời giải và trang trong Sổ tra. Chỉ cần in đề định làm, có thể chữa trên máy. Có 30 đề, mỗi đề 60 câu. Các đề 21–30 có 45 câu độc lập, ba cụm tính liên hoàn, mỗi cụm năm câu. Đề 08 có 12 cụm tính, mỗi cụm 5 câu.
+
+
+THI THỬ
+Học từng câu để xem ngay lời giải. Chọn thi 70 phút để giữ đáp án đến lúc nộp. Đánh dấu câu đã tra giấy hoặc chưa chắc. Đồng hồ theo giờ thực. Dùng một thẻ trình duyệt cho mỗi lượt.
+
+Đề tự luyện biên soạn theo chủ đề, không phải đề thi chính thức.
