@@ -6718,6 +6718,71 @@ let trial=read(testKey,null),clock=0;
 const testSave=()=>save(testKey,trial);
 const getQ=key=>{const [c,g,i]=key.split('/');return {c,g:+g,i:+i,q:quiz(c,+g)[i],link:cards(c,+g)[i]}};
 const timeText=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');
+;(()=>{
+ 'use strict';
+ if(customElements.get('qtsh-brief'))return;
+ const data={};
+ const css=":host{display:block;min-width:0;--bx-bg:#fffaf4;--bx-ink:#392c26;--bx-dim:#705647;--bx-rule:#e4ccba;--bx-brand:#883d23;--bx-hot:#f9e9da;--bx-accent:#22645e;--bx-alt:#f4f3e9;--bx-line:#a96642;--bx-paper:#fffcf8;color:var(--bx-ink);font:15px/1.43 \"Segoe UI\",Arial,sans-serif;letter-spacing:normal;text-align:left;margin:14px 0 18px;isolation:isolate}\r\n:host([hidden]){display:none!important}\r\n:host-context(.dark),:host-context([data-theme=dark]),:host-context([data-color-scheme=dark]),:host([night]){--bx-bg:#302720;--bx-paper:#2a231f;--bx-ink:#faecdf;--bx-dim:#d5bfb1;--bx-brand:#ffb48e;--bx-hot:#503425;--bx-accent:#95d7c5;--bx-rule:#644d40;--bx-alt:#2d3833;--bx-line:#efa27a}\r\n@media print{:host{display:none!important}}\r\n*{box-sizing:border-box}\r\nbutton{font:inherit;color:inherit;background:none;cursor:pointer;padding:0;border:0;text-align:left}\r\nbutton:focus-visible,summary:focus-visible{outline:2px solid var(--bx-accent);outline-offset:2px}\r\ndetails{background:var(--bx-bg);border:1px solid var(--bx-rule);border-radius:10px;box-shadow:0 3px 14px #582b0e05}\r\nsummary{display:flex;align-items:center;column-gap:12px;row-gap:3px;flex-wrap:wrap;padding:10px 15px;cursor:pointer;list-style:none;color:var(--bx-dim);font-size:13px}\r\nsummary::-webkit-details-marker{display:none}\r\nsummary strong{display:inline-flex;align-items:center;gap:8px;color:var(--bx-brand);font-size:15px}\r\nsummary svg{width:20px;height:20px}\r\nsummary .fold{margin-left:auto;white-space:nowrap;font-weight:600;color:var(--bx-brand)}\r\n.fold:after{content:\"Mở  ＋\"}details[open] .fold:after{content:\"Thu gọn  −\"}\r\nsummary:hover .fold{text-decoration:underline;text-underline-offset:3px}\r\n.count{white-space:nowrap}\r\n.focus{font:600 clamp(19px,1.6vw,24px)/1.21 Cambria,Georgia,serif;margin:0 15px 11px;text-wrap:balance}\r\n.body{display:grid;grid-template-columns:minmax(195px,1fr) minmax(220px,1.12fr) minmax(240px,1.18fr);gap:0;border-top:1px solid var(--bx-rule)}\r\n.col{padding:13px 16px 14px;min-width:0}\r\n.col+.col{border-left:1px solid var(--bx-rule)}\r\n.branches{padding:13px 10px 11px}.branches .tag{padding:0 6px}\r\n.tag{font-size:11.8px;text-transform:uppercase;letter-spacing:.075em;font-weight:700;color:var(--bx-dim);display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;gap:6px}\r\n.tag em{font-size:11.5px;letter-spacing:normal;font-style:normal;text-transform:none;font-weight:500}\r\n.pick{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px 5px 10px;line-height:1.25;color:var(--bx-ink);border-radius:5px;overflow-wrap:anywhere;font-size:14px;border-left:3px solid transparent}\r\n.pick i{font-size:13px;font-weight:600;font-style:normal;font-variant-numeric:tabular-nums;color:var(--bx-dim);min-width:1.2em;text-align:right}\r\n.pick:hover{background:var(--bx-hot)}\r\n.pick[aria-pressed=true]{background:var(--bx-hot);color:var(--bx-brand);font-weight:650;border-left:3px solid var(--bx-brand)}\r\n.pick[aria-pressed=true] i{color:inherit}\r\n.flow{background:var(--bx-paper)}\r\n.name{color:var(--bx-accent);font-weight:650;line-height:1.3;margin-bottom:9px}\r\nol{padding:0;margin:0 0 10px 1px;list-style:none}\r\nli{position:relative;padding:0 0 9px 29px;min-height:21px;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}\r\nli:last-child{padding-bottom:0}\r\nli:not(:last-child):before{position:absolute;content:\"\";top:19px;bottom:0;left:9px;border-left:1px solid var(--bx-accent)}\r\nli i{position:absolute;top:0;left:0;width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--bx-accent);background:var(--bx-paper);color:var(--bx-accent);border-radius:50%;font-weight:650;font-size:12px;font-style:normal}\r\nli:last-child i{background:var(--bx-accent);color:var(--bx-paper)}\r\n.numbers{border-top:1px solid var(--bx-rule);padding-top:8px;font-size:13.5px;line-height:1.6;font-variant-numeric:tabular-nums;color:var(--bx-brand);overflow-wrap:anywhere}\r\n.numbers b{color:var(--bx-dim);font-weight:600;margin-right:5px}\r\n.links{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}\r\n.links button{padding:3px 6px;border:1px solid var(--bx-rule);line-height:1.3;border-radius:4px;font-size:13px;min-width:28px;text-align:center;font-weight:600}\r\n.links button:hover,.links button[aria-current]{background:var(--bx-brand);color:var(--bx-paper);border-color:var(--bx-brand)}\r\n.notes{font-size:14.5px}\r\n.notes p{margin:0;line-height:1.44;overflow-wrap:anywhere}\r\n.notes p+p{border-top:1px solid var(--bx-rule);padding-top:9px;margin-top:10px}\r\n.notes .tip{font-weight:700;display:block;font-size:13px;color:var(--bx-brand);margin-bottom:3px}\r\n.tip:hover,.tip:focus-visible{text-decoration:underline;text-underline-offset:3px}\r\n@media(min-width:1300px){.col{padding-left:19px;padding-right:19px}.branches{padding-left:11px;padding-right:11px}.pick{font-size:14.5px}}\r\n@media(max-width:930px){.body{grid-template-columns:1fr 1.1fr}.col.notes{grid-column:1/-1;border-left:none;border-top:1px solid var(--bx-rule)}.notes .pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}.notes p+p{margin:0;border:0;padding-top:0}}\r\n@media(max-width:620px){.body{display:block}.col+.col{border-left:0;border-top:1px solid var(--bx-rule)}.notes .pair{display:block}.notes p+p{margin-top:9px}.info{order:5;width:100%}.count{display:none}.pick{font-size:14px}.col{padding:11px 12px}.branches{padding:10px 7px}}\r\n.anchor{margin:8px 0 10px;padding:7px 9px;background:var(--bx-alt);border-left:2px solid var(--bx-accent);font-size:14px;line-height:1.41;color:var(--bx-ink);overflow-wrap:anywhere}\r\n@media(min-width:960px){.name{font-size:15px}.pick{padding-block:4.25px}}\r\n";
+ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function ranges(a){
+  let end,spans=[];
+  for(const q of a){if(q===end+1)spans[spans.length-1][1]=q;else spans.push([q,q]);end=q}
+  return spans.map(([l,r])=>l===r?l:l+'–'+r).join(', ');
+ }
+ class Brief extends HTMLElement{
+  connectedCallback(){
+   if(this.shadowRoot)return;
+   const paper=this.preview||data[this.dataset.bank]?.[+this.dataset.paper-1];if(!paper)return;
+   this.dataset.revision='v006';
+   const branches=paper.branches;
+   const ref=label=>Number(String(label).match(/\d+/)?.[0]);
+   const topicFor=q=>Math.max(0,branches.findIndex(b=>b.q.includes(q)));
+   const root=this.attachShadow({mode:'open'}),num=Number(this.dataset.current)||0;
+   const count=branches.reduce((n,b)=>n+b.q.length,0);
+   const link=this.hasAttribute('jump');
+   root.innerHTML=`<style>${css}</style>
+    <details ${this.hasAttribute('expanded')?'open':''}>
+    <summary><strong><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="19" cy="20" r="2.5"/><path d="M5 8V17Q5 20 8 20H16M5 9Q5 12 8 12H16"/></svg>Mạch kiến thức</strong>
+    <span class="info">${escape(paper.level)}</span><span class="count">${branches.length} nhánh · ${count} câu</span><span class="fold" aria-hidden="true"></span></summary>
+    <div class="focus">${escape(paper.title)}</div>
+    <div class="body"><div class="col branches">
+     <div class="tag">Chọn nhánh <em>Số câu</em></div>
+     ${branches.map((b,i)=>`<button type="button" class="pick" data-topic="${i}" aria-controls="branch" aria-pressed="false"><span>${escape(b.name)}</span><i>${b.q.length}</i></button>`).join('')}
+    </div><div class="col flow" id="branch" aria-live="polite" aria-atomic="true"></div>
+    <div class="col notes"><div class="tag">Lưu ý riêng của đề</div>
+    <div class="pair">${paper.tips.map(([title,tip])=>`<p><button type="button" class="tip" data-topic="${topicFor(ref(title))}" aria-controls="branch" title="Xem mạch kiến thức của câu này">${escape(title)} ↗</button>${escape(tip)}</p>`).join('')}</div></div></div></details>`;
+   const options=[...root.querySelectorAll('.pick')],details=root.querySelector('details'),branch=root.getElementById('branch');
+   const pick=i=>{
+    const row=branches[i];if(!row)return;
+    this.topic=i;
+    options.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+    const q=link?`<b>Đến câu</b><div class="links">${row.q.map(j=>`<button type="button" aria-label="Đến câu ${j}" data-number="${j}" ${num===j?'aria-current="step"':''}>${j}</button>`).join('')}</div>`:`<b>Câu</b> ${ranges(row.q)}`;
+    branch.innerHTML=`<div class="tag">Mạch tiêu biểu</div><div class="name">${escape(row.name)}</div><ol>${row.steps.map((s,j)=>`<li><i>${j+1}</i>${escape(s)}</li>`).join('')}</ol>${row.note?`<p class="anchor">${escape(row.note)}</p>`:''}<div class="numbers">${q}</div>`;
+   };
+   this.fold=()=>{details.open=false};
+   root.addEventListener('click',ev=>{
+    const btn=ev.target.closest('button');if(!btn)return;
+    if(btn.hasAttribute('data-topic')){
+      pick(+btn.dataset.topic);
+      if(btn.classList.contains('tip')&&branch.getBoundingClientRect().top<60)branch.scrollIntoView({block:'center'});
+    }
+    if(btn.hasAttribute('data-number')&&link){details.open=false;this.dispatchEvent(new CustomEvent('brief-jump',{detail:+btn.dataset.number-1}))}
+   });
+   root.addEventListener('keydown',ev=>{
+    ev.stopPropagation();
+    const btn=ev.target.closest('.pick');
+    if(btn&&['ArrowDown','ArrowUp','Home','End'].includes(ev.key)){
+     ev.preventDefault();const j=ev.key==='Home'?0:ev.key==='End'?options.length-1:(+btn.dataset.topic+options.length+(ev.key==='ArrowDown'?1:-1))%options.length;
+     options[j].focus({preventScroll:true});pick(j);
+    }
+   });
+   const saved=this.dataset.branch===undefined?-1:+this.dataset.branch;
+   pick(saved>=0&&saved<branches.length?saved:topicFor(num||ref(paper.tips[0]?.[0])));
+  }
+  get expanded(){return !!this.shadowRoot?.querySelector('details')?.open}
+ }
+ customElements.define('qtsh-brief',Brief);
+})();
 function examRoom(root,scope){
  clearInterval(clock);
  const opts=['N','K',...chapters],h=theory();let valid=opts.includes(scope)?scope:'N';
@@ -6735,7 +6800,7 @@ function examRoom(root,scope){
  root.innerHTML=`<div class="vx-header"><div><span class="qr-kicker">Trắc nghiệm · 2.210 câu</span><h1>Thi thử</h1></div>${makeLink('#bat-dau','← Trang đầu')}</div>
  ${trial?`<div class="vx-sheet vx-line"><span>${trial.done?'Bài gần nhất':'Bài đang làm'} · ${esc(scopeLabel(trial.scope))} · ${Object.keys(trial.answers).length}/${trial.items.length} đã trả lời</span>${btn('resume',trial.done?'Xem bài đã chấm':'Tiếp tục làm bài')}</div>`:''}
  <section class="vx-sheet vx-line learn-exam"><div><b>Ôn thi mở tài liệu · 7 đề × 50 câu</b><p>Luyện không giới hạn thời gian, có bảng tra và giải thích từng câu.</p></div><a class="vx-primary" href="#on-thi/${valid[0]}">Vào ôn thi →</a></section>
-   <div class="vx-exam-grid"><section class="vx-sheet"><h2>Chọn phạm vi ôn</h2><form id="vx-config">
+   <div id="vx-preview"></div><div class="vx-exam-grid"><section class="vx-sheet"><h2>Chọn phạm vi ôn</h2><form id="vx-config">
  <label>Học phần hoặc chương<select name="scope">${opts.map(c=>`<option value="${c}" ${c===valid?'selected':''}>${c.length===1?course(c):esc(c+' · '+nameOf(c))}</option>`).join('')}</select></label>
  <label>Nguồn câu hỏi<select name="pool"><option value="mix">Câu tổng hợp và câu theo dạng</option><option value="concepts">Suy luận và điều kiện áp dụng</option><option value="wrong">Câu sai trong phần trắc nghiệm</option></select></label>
  <div class="vx-pair"><label>Số câu<select name="size">${[10,20,30,40].map(n=>`<option>${n}</option>`).join('')}</select></label>
@@ -6753,15 +6818,62 @@ function examRoom(root,scope){
  return quiz(c,g).flatMap((q,i)=>type==='wrong'&&(!Number.isInteger(a[i])||a[i]===q[2])||type==='concepts'&&!ids?.includes(i)?[]:[qKey(c,g,i)])
  }).flat()).filter(g=>g.length);
  }
- function available(){
- const n=pool().flat().length,size=Math.min(+select('size').value,n);
- $('#vx-available',root).textContent=n?`Chọn ${size} trong ${n.toLocaleString('vi-VN')} câu phù hợp. Không lặp câu trong đề.`:'Chưa có câu phù hợp. Hãy đổi nguồn câu hỏi hoặc chọn chương khác.';
- $('button[type=submit]',form).disabled=!n;
+const chapterPath={
+ N1:['Cân bằng nhiệt','Khoanh hệ kín hoặc dòng qua thiết bị','Tách nhiệt, công và tích lũy','So đơn vị năng lượng và công suất'],
+ N2:['Dẫn nhiệt','Vẽ vách phẳng hay vách trụ','Đặt hai nhiệt độ biên','Chọn diện tích và trở dẫn'],
+ N3:['Truyền nhiệt tổng quát','Xếp màng và vách theo chiều truyền','Quy về cùng diện tích','Tìm lớp cản chính và độ sụt nhiệt'],
+ N4:['Đối lưu','Xác định hình học và chế độ chảy','Chọn tương quan Nu phù hợp','Suy hệ số đối lưu rồi tính tải'],
+ N5:['Thiết bị trao đổi nhiệt','Nhận diện chiều hai dòng','Ghép nhiệt độ tại cùng đầu','So tải nhiệt với diện tích trao đổi'],
+ N6:['Cô đặc','Giữ lượng chất khô','Tìm phần nước thoát ra','Tách nhiệt nâng nhiệt độ và hóa hơi'],
+ N7:['Kết tinh','Đọc mẫu số của độ tan','Cân bằng tinh thể và dịch mẹ','Kiểm lượng nước trong tinh thể'],
+ N8:['Kỹ thuật lạnh','Đặt bốn trạng thái trên chu trình','Lấy hiệu entanpi theo từng thiết bị','So tải lạnh, công nén và nhiệt thải'],
+ K1:['Khuếch tán','Chọn cơ sở nồng độ','Xác định chiều và đường khuếch tán','Phân biệt mật độ dòng với lưu lượng'],
+ K2:['Truyền khối hai pha','Phân biệt khối pha và bề mặt','Đưa cân bằng về cùng thang','So động lực với trở màng'],
+ K3:['Thiết bị truyền khối','Lần theo đường khí và lỏng','Tìm diện tích thực sự tham gia','Xét giới hạn tải và mất áp'],
+ K4:['Hấp thu','Giữ lượng khí trơ','Ghép khí và lỏng tại cùng đầu','Kiểm động lực trước khi tìm chiều cao'],
+ K5:['Cân bằng hơi – lỏng','Phân biệt thành phần chung và từng pha','Chọn quan hệ cân bằng','Kiểm giới hạn một pha và hai pha'],
+ K6:['Chưng cất','Khoanh tháp và hai sản phẩm','Đặt hồi lưu và vị trí cấp liệu','Xét bậc tách và tải nhiệt hai đầu'],
+ K7:['Trích ly','Đánh dấu chất tan và chất mang','Tìm điểm trộn và cặp pha cân bằng','Tính lượng còn lại sau mỗi bậc'],
+ K8:['Sấy','Chọn cơ sở ẩm','Bảo toàn chất khô và lượng nước','Phân biệt lượng ẩm với tốc độ tách'],
+ K9:['Hấp phụ và trao đổi ion','Xác định chất được giữ','Chọn tải trên khối lượng hay thể tích','So sức chứa và thời điểm thay cột']
+};
+function preview(items,sc,src){
+ const target=$('#vx-preview',root);
+ if(!items.length){target.replaceChildren();return}
+ const by=new Map(),single=sc.length>1;
+ items.forEach((key,j)=>{
+  const {c,g,link}=getQ(key),card=book.basis[c].cards.find(x=>x.id===link.card);
+  const group=card?.group||g||1,id=single?c+'-'+group:c;
+  if(!by.has(id))by.set(id,{c,group,q:[],cards:[]});
+  const entry=by.get(id);entry.q.push(j+1);if(card&&!entry.cards.includes(card))entry.cards.push(card)
+ });
+ const lines=[...by.values()].sort((a,b)=>b.q.length-a.q.length);
+ const branches=lines.map(({c,group,q,cards:known})=>{
+   const [short,...steps]=chapterPath[c];
+   const t=known[0],name=single?(map.get(c+'-'+group)?.name||short):short;
+   return {name,q,steps:single&&t?[t.hint,...(known.length>1?[known[1].hint]:[]),t.tip]:steps,note:single?'':t?.tip}
+ });
+ const tips=lines.slice(0,2).map(({c,q,cards:known})=>['Câu '+q[0],single?known[0]?.title||nameOf(c):known[0]?.hint||nameOf(c)]);
+ const ui=D.createElement('qtsh-brief');
+ ui.preview={title:single?nameOf(sc):course(sc),level:'Thi tùy chỉnh · '+src,tips,branches};
+ ui.setAttribute('expanded','');target.replaceChildren(ui)
+}
+let ready=[],selection='';
+function available(){
+ const list=pool(),n=list.flat().length,size=Math.min(+select('size').value,n);
+ const sc=select('scope').value,sig=[sc,select('pool').value,select('size').value].join('/');
+ if(selection!==sig||ready.length!==size){
+  const groups=shuffled(list.map(shuffled)),items=[];
+  while(groups.length&&items.length<size){const g=groups.shift();items.push(g.pop());if(g.length)groups.push(g)}
+  ready=shuffled(items);selection=sig;
+  preview(ready,sc,select('pool').selectedOptions[0].textContent)
  }
- form.onchange=available;available();
- form.onsubmit=e=>{e.preventDefault();const groups=shuffled(pool().map(shuffled)),items=[];
- while(groups.length&&items.length<+select('size').value){const g=groups.shift();items.push(g.pop());if(g.length)groups.push(g)}
- if(items.length)start(shuffled(items),select('scope').value,+select('minutes').value)};
+ $('#vx-available',root).textContent=n?'Đã chọn '+size+' trong '+n.toLocaleString('vi-VN')+' câu. Phần trên dùng đúng thứ tự của lượt này.':'Chưa có câu phù hợp. Hãy đổi nguồn câu hỏi hoặc chọn chương khác.';
+ $('button[type=submit]',form).disabled=!n;
+}
+form.onchange=available;available();
+form.onsubmit=e=>{e.preventDefault();available();if(ready.length)start(ready.slice(),select('scope').value,+select('minutes').value)};
+
  const resume=$('[data-v=resume]',root);if(resume)resume.onclick=()=>{alignScope(trial.scope,trial.done);trial.done?results():run()};
  }
  function start(items,scope,mins){
